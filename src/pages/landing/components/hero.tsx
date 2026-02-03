@@ -40,9 +40,9 @@ function Hero() {
     Navigate("/book-consultation");
   };
   return (
-    <div className="relative flex flex-col items-center justify-center min-h-[90vh] py-12 md:py-20 px-4 sm:px-6 lg:px-10 text-center gap-6 md:gap-10 overflow-hidden bg-linear-to-r from-[#EEF2FF80] to-[#FFF]">
+    <div className="relative flex flex-col items-center justify-center min-h-[90vh] py-12 md:py-20 px-4 sm:px-6 lg:px-10 text-center gap-6 md:gap-10 overflow-hidden bg-[oklch(0.15_0.05_260)] text-white">
       <div className="absolute top-[10vh] right-[15vw] z-10 hidden lg:block animate-fade-in-up">
-        <div className="bg-[#1E293B] rounded-lg p-4 shadow-xl w-64 h-30 animate-float will-change-transform">
+        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg p-4 shadow-xl w-64 h-30 animate-float will-change-transform">
           <div className="flex gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -66,36 +66,36 @@ function Hero() {
       </div>
 
       <div className="absolute left-[5vw] top-[25vh] z-10 hidden lg:block animate-fade-in-up animation-delay-200">
-        <div className="bg-linear-to-br from-white to-purple-50/30 rounded-2xl p-4 shadow-lg shadow-purple-200/30 animate-float will-change-transform border border-purple-100/50">
+        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-4 shadow-lg shadow-purple-500/10 animate-float will-change-transform">
           <div className=" flex items-center gap-3 w-64 h-25">
-            <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-xl p-3 shrink-0 shadow-lg shadow-purple-500/30">
+            <div className="bg-blue-600/80 rounded-xl p-3 shrink-0 shadow-lg shadow-blue-500/30">
               <Code className="text-white w-6 h-6" />
             </div>
             <div className="flex flex-col gap-2 flex-1">
-              <div className="h-2 bg-gray-200 rounded w-full"></div>
-              <div className="h-2 bg-gray-200 rounded w-3/4"></div>
-              <div className="h-2 bg-gray-200 rounded w-1/2"></div>
+              <div className="h-2 bg-white/20 rounded w-full"></div>
+              <div className="h-2 bg-white/20 rounded w-3/4"></div>
+              <div className="h-2 bg-white/20 rounded w-1/2"></div>
             </div>
           </div>
 
           <div className="flex flex-col gap-2 flex-1">
-            <div className="h-2 bg-gray-100 rounded w-full"></div>
-            <div className="h-2 bg-gray-100 rounded w-3/4"></div>
-            <div className="h-2 bg-gray-100 rounded w-1/2"></div>
+            <div className="h-2 bg-white/10 rounded w-full"></div>
+            <div className="h-2 bg-white/10 rounded w-3/4"></div>
+            <div className="h-2 bg-white/10 rounded w-1/2"></div>
           </div>
         </div>
       </div>
 
       <div className="absolute right-[10vw] top-[35vh] z-10 hidden lg:block animate-fade-in-up animation-delay-400">
-        <div className="bg-white rounded-2xl p-4 shadow-lg animate-float will-change-transform">
+        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-4 shadow-lg animate-float will-change-transform">
           <div className=" flex items-center gap-3 w-64 h-25">
-            <div className="bg-[#6366F1] rounded-xl p-3 shrink-0">
+            <div className="bg-blue-600/80 rounded-xl p-3 shrink-0">
               <Zap className="text-white w-6 h-6" />
             </div>
             <div className="flex flex-col gap-2 flex-1">
-              <div className="h-2 bg-gray-200 rounded w-full"></div>
-              <div className="h-2 bg-gray-200 rounded w-3/4"></div>
-              <div className="h-2 bg-gray-200 rounded w-1/2"></div>
+              <div className="h-2 bg-white/20 rounded w-full"></div>
+              <div className="h-2 bg-white/20 rounded w-3/4"></div>
+              <div className="h-2 bg-white/20 rounded w-1/2"></div>
             </div>
           </div>
 
@@ -118,19 +118,19 @@ function Hero() {
       <h1
         ref={headingRef as React.RefObject<HTMLHeadingElement>}
         className={cn(
-          "font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl z-10 text-[#0F172A] bg-radial from-[6366F1] from-30% to-transparent max-w-5xl px-4 scroll-slide-up",
+          "font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl z-10 text-white max-w-5xl px-4 scroll-slide-up",
           headingVisible && "visible"
         )}
       >
         Build professional software{" "}
-        <span className="bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text font-extrabold text-transparent block sm:inline z-10">
+        <span className="text-blue-400 block sm:inline z-10">
           that grows with your business.
         </span>
       </h1>
       <p
         ref={descRef as React.RefObject<HTMLParagraphElement>}
         className={cn(
-          "text-[#64748B] text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl px-4 z-10 scroll-slide-up",
+          "text-gray-300 text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl px-4 z-10 scroll-slide-up",
           descVisible && "visible"
         )}
       >
@@ -253,10 +253,10 @@ const Qualities = ({ value, title }: { value: number; title: string }) => {
 
   return (
     <div ref={elementRef} className="text-center">
-      <span className="text-[#6366F1] font-bold text-2xl sm:text-3xl md:text-4xl block">
+      <span className="text-blue-400 font-bold text-2xl sm:text-3xl md:text-4xl block">
         {count}+
       </span>
-      <p className="text-[#64748B] text-xs sm:text-sm mt-1">{title}</p>
+      <p className="text-gray-300 text-xs sm:text-sm mt-1">{title}</p>
     </div>
   );
 };

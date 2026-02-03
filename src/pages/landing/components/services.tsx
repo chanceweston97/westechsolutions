@@ -10,7 +10,7 @@ function Services({ noTitle }: { noTitle?: boolean }) {
   });
 
   return (
-    <div className="max-w-7xl mx-auto py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-10">
+    <div className="max-w-7xl mx-auto py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-10 text-white">
       <div
         ref={titleRef as React.RefObject<HTMLDivElement>}
         className={cn(
@@ -19,10 +19,10 @@ function Services({ noTitle }: { noTitle?: boolean }) {
           titleVisible && "visible"
         )}
       >
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
           Services
         </h1>
-        <p className="text-center text-[#64748B] mt-4 text-base sm:text-lg md:text-xl px-4">
+        <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4">
           Comprehensive software development services tailored to your needs
         </p>
       </div>
@@ -86,17 +86,17 @@ const ServicesList = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "border border-gray-200 bg-linear-to-br from-white to-purple-50/30 rounded-2xl p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 hover:shadow-lg hover:shadow-purple-200/50 hover:border-purple-300 hover:scale-105 transition-all duration-300 ease-in-out scroll-slide-up relative overflow-hidden",
+        "bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 hover:bg-white/10 hover:border-white/20 hover:scale-105 transition-all duration-300 ease-in-out scroll-slide-up relative overflow-hidden",
         isVisible && "visible"
       )}
     >
-      <span className="bg-linear-to-br from-[#6366F1] via-[#A855F7] to-[#818CF8] rounded-2xl p-3 sm:p-4 text-white w-fit shadow-lg shadow-purple-500/40">
+      <span className="bg-blue-600/80 rounded-2xl p-3 sm:p-4 text-white w-fit shadow-lg shadow-blue-500/20">
         <div className="w-5 h-5 sm:w-6 sm:h-6">{icon}</div>
       </span>
-      <p className="text-base sm:text-lg font-semibold text-[#0F172A]">
+      <p className="text-base sm:text-lg font-semibold text-white">
         {title}
       </p>
-      <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+      <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
         {desc}
       </p>
       <Button

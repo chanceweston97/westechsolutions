@@ -14,7 +14,7 @@ function Footer() {
     <footer
       ref={elementRef as React.RefObject<HTMLElement>}
       className={cn(
-        "bg-black text-white border-t border-blue-500 scroll-slide-up",
+        "bg-[oklch(0.15_0.05_260)] text-white border-t border-white/10 scroll-slide-up",
         isVisible && "visible"
       )}
     >

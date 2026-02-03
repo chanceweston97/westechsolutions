@@ -35,16 +35,16 @@ function ChooseUs() {
   ];
 
   return (
-    <div className="bg-linear-to-b from-[#FAFAFC] to-[#F5F6F9] py-12 sm:py-16 md:py-20">
+    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
             Why Choose Us
           </h1>
-          <p className="text-center text-[#64748B] mt-4 text-base sm:text-lg md:text-xl px-4">
+          <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4">
             Proven expertise and commitment to excellence
           </p>
         </div>
@@ -78,18 +78,18 @@ const FeatureCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-linear-to-br from-white/90 via-purple-50/40 to-indigo-50/40 rounded-2xl p-6 sm:p-8 shadow-lg shadow-purple-200/30 flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up border border-purple-100/50",
+        "bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up hover:bg-white/10 transition-colors",
         isVisible && "visible"
       )}
     >
-      <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-2xl p-3 sm:p-4 w-fit h-fit text-white shrink-0">
+      <div className="bg-blue-600 rounded-2xl p-3 sm:p-4 w-fit h-fit text-white shrink-0 shadow-lg shadow-blue-500/20">
         <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
       <div className="flex-1">
-        <h3 className="font-bold text-base sm:text-lg text-[#0F172A] mb-2">
+        <h3 className="font-bold text-base sm:text-lg text-white mb-2">
           {title}
         </h3>
-        <p className="text-sm sm:text-base text-[#64748B] leading-relaxed">
+        <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
           {description}
         </p>
       </div>

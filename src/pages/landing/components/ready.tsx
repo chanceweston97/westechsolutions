@@ -15,11 +15,12 @@ function Ready() {
   });
 
   return (
-    <div className="relative py-20 px-10 overflow-hidden bg-linear-to-br from-[#6366F1] via-[#818CF8] to-[#A855F7]">
+    <div className="relative py-20 px-10 overflow-hidden bg-[oklch(0.15_0.05_260)]">
+      <div className="absolute inset-0 bg-blue-600/10 blur-[100px] pointer-events-none"></div>
       <div
         ref={elementRef as React.RefObject<HTMLDivElement>}
         className={cn(
-          "relative max-w-4xl mx-auto text-center flex flex-col items-center gap-8 z-10 rounded-full p-8 scroll-scale-in",
+          "relative max-w-4xl mx-auto text-center flex flex-col items-center gap-8 z-10 rounded-3xl p-12 scroll-scale-in bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl",
           isVisible && "visible"
         )}
       >
@@ -32,7 +33,7 @@ function Ready() {
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
           <Button
             variant="outline"
-            className="bg-linear-to-r from-[#0F172A] to-[#1E293B] hover:opacity-90 hover:text-white text-white rounded-3xl flex items-center gap-4 p-6 text-[18px] border-none shadow-lg shadow-black/30"
+            className="bg-blue-600 hover:bg-blue-700 text-white rounded-3xl flex items-center gap-4 p-6 text-[18px] border-none shadow-lg shadow-blue-500/30"
             onClick={NavigateToBooking}
           >
             Book a Free Consultation
@@ -40,7 +41,7 @@ function Ready() {
           </Button>
           <Button
             variant="outline"
-            className="bg-white text-[#6366F1] rounded-3xl p-6 flex items-center gap-2 text-[18px] border-none hover:bg-gray-50 shadow-lg"
+            className="bg-white/10 text-white hover:bg-white/20 rounded-3xl p-6 flex items-center gap-2 text-[18px] border border-white/20 backdrop-blur-sm shadow-lg"
             onClick={() => Navigate("/contact")}
           >
             Contact Us

@@ -1,0 +1,225 @@
+import { useState } from "react";
+import { Calendar, Clock, ChevronLeft, ChevronRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import React from "react";
+
+interface Step {
+  number: number;
+  label: string;
+  active: boolean;
+}
+
+interface BookDateProps {
+  selectedDate: {
+    day: number;
+    month: number;
+    year: number;
+    dateString: string;
+  } | null;
+  onDateSelect: (day: number, month: number, year: number) => void;
+}
+
+function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
+  const [currentDate, setCurrentDate] = useState(
+    selectedDate
+      ? new Date(selectedDate.year, selectedDate.month, selectedDate.day)
+      : new Date(2025, 10, 1)
+  );
+
+  const { elementRef: progressRef, isVisible: progressVisible } =
+    useScrollAnimation({
+      threshold: 0.2,
+      delay: 0,
+    });
+
+  const { elementRef: calendarRef, isVisible: calendarVisible } =
+    useScrollAnimation({
+      threshold: 0.2,
+      delay: 200,
+    });
+
+  const steps: Step[] = [
+    { number: 1, label: "Select Date", active: true },
+    { number: 2, label: "Select Time", active: false },
+    { number: 3, label: "Confirm", active: false },
+  ];
+
+  const year = currentDate.getFullYear();
+  const month = currentDate.getMonth();
+
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+  const calendarDays: (number | null)[] = [];
+  for (let i = 0; i < firstDay; i++) {
+    calendarDays.push(null);
+  }
+  for (let day = 1; day <= daysInMonth; day++) {
+    calendarDays.push(day);
+  }
+
+  const handleDateClick = (day: number) => {
+    onDateSelect(day, month, year);
+  };
+
+  const handlePreviousMonth = () => {
+    setCurrentDate(new Date(year, month - 1, 1));
+  };
+
+  const handleNextMonth = () => {
+    setCurrentDate(new Date(year, month + 1, 1));
+  };
+
+  const monthNames = [
+    "January",
+    "February",
+    "March",
+    "April",
+    "May",
+    "June",
+    "July",
+    "August",
+    "September",
+    "October",
+    "November",
+    "December",
+  ];
+
+  const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+  return (
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-blue-50/30 to-white">
+      <div className="max-w-4xl mx-auto">
+        <div
+          ref={progressRef as React.RefObject<HTMLDivElement>}
+          className={cn(
+            "flex items-center justify-center mb-8 sm:mb-10 md:mb-12 px-4 scroll-slide-up",
+            progressVisible && "visible"
+          )}
+        >
+          {steps.map((step, index) => (
+            <div key={step.number} className="flex items-center">
+              <div className="flex flex-col items-center">
+                <div
+                  className={cn(
+                    "w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold transition-colors text-sm sm:text-base",
+                    step.active
+                      ? "bg-linear-to-br from-[#6366F1] to-[#818CF8] text-white"
+                      : "bg-gray-200 text-gray-500"
+                  )}
+                >
+                  {step.number}
+                </div>
+                <span
+                  className={cn(
+                    "mt-1 sm:mt-2 text-xs sm:text-sm font-medium",
+                    step.active ? "text-[#0F172A]" : "text-gray-400"
+                  )}
+                >
+                  {step.label}
+                </span>
+              </div>
+              {index < steps.length - 1 && (
+                <div
+                  className={cn(
+                    "w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4",
+                    step.active ? "bg-[#6366F1]" : "bg-gray-300"
+                  )}
+                />
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div
+          ref={calendarRef as React.RefObject<HTMLDivElement>}
+          className={cn(
+            "bg-linear-to-br from-purple-50 via-indigo-50 to-blue-50 rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 scroll-scale-in",
+            calendarVisible && "visible"
+          )}
+        >
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-4">
+            <div className="flex items-center gap-2 sm:gap-3">
+              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#6366F1]" />
+              <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+                Select a Date
+              </h2>
+            </div>
+            <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
+              <button
+                onClick={handlePreviousMonth}
+                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
+              >
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
+              </button>
+              <span className="text-sm sm:text-base text-gray-600 font-medium">
+                {monthNames[month]} {year}
+              </span>
+              <button
+                onClick={handleNextMonth}
+                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
+              >
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
+              </button>
+            </div>
+          </div>
+
+          <div className="mb-4 sm:mb-6">
+            <div className="grid grid-cols-7 gap-1 sm:gap-2 mb-3 sm:mb-4">
+              {dayNames.map((day) => (
+                <div
+                  key={day}
+                  className="text-center font-bold text-xs sm:text-sm text-[#0F172A] py-1 sm:py-2"
+                >
+                  {day}
+                </div>
+              ))}
+            </div>
+
+            <div className="grid grid-cols-7 gap-1 sm:gap-2">
+              {calendarDays.map((day, index) => {
+                if (day === null) {
+                  return (
+                    <div key={`empty-${index}`} className="h-10 sm:h-12" />
+                  );
+                }
+
+                const isSelected =
+                  selectedDate?.day === day &&
+                  selectedDate?.month === month &&
+                  selectedDate?.year === year;
+                const isBold = day === 21 || day === 22;
+
+                return (
+                  <button
+                    key={day}
+                    onClick={() => handleDateClick(day)}
+                    className={cn(
+                      "h-10 sm:h-12 rounded-lg transition-all font-medium text-sm sm:text-base",
+                      isSelected
+                        ? "bg-[#6366F1] text-white shadow-md"
+                        : "bg-white hover:bg-purple-100 text-[#0F172A]",
+                      isBold && !isSelected && "font-bold"
+                    )}
+                  >
+                    {day}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-2 text-gray-500 text-xs sm:text-sm">
+            <Clock className="w-3 h-3 sm:w-4 sm:h-4" />
+            <span className="text-center">
+              All times are in your local timezone
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default BookDate;

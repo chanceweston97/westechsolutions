@@ -28,7 +28,7 @@ function Nav() {
   ];
 
   return (
-    <nav className="bg-black text-white">
+    <nav className="bg-[oklch(0.15_0.05_260)]/80 backdrop-blur-md sticky top-0 z-50 border-b border-white/10 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <div className="shrink-0">
@@ -47,8 +47,8 @@ function Nav() {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "text-lg hover:text-gray-300 transition-colors",
-                  pathname === link.to && "font-bold"
+                  "text-lg hover:text-blue-400 transition-colors",
+                  pathname === link.to && "font-bold text-blue-400"
                 )}
               >
                 {link.label}
@@ -59,7 +59,7 @@ function Nav() {
           <div className="hidden lg:flex lg:items-center lg:space-x-4">
             <Button
               variant="outline"
-              className="border border-white rounded-3xl text-white bg-black hover:text-white hover:bg-white/10"
+              className="border border-white/20 rounded-3xl text-white bg-white/5 hover:text-white hover:bg-white/10 backdrop-blur-sm"
             >
               <Slack className="w-4 h-4" />
               <span className="ml-2">Join Chat</span>
@@ -67,7 +67,7 @@ function Nav() {
 
             <Button
               onClick={() => Navigate("/client")}
-              className="bg-[#1E293B] rounded-3xl hover:bg-[#1E293B]/90"
+              className="bg-blue-600 rounded-3xl hover:bg-blue-700 text-white border-none shadow-lg shadow-blue-500/20"
             >
               Client Area
             </Button>
@@ -91,7 +91,7 @@ function Nav() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-gray-800">
+        <div className="md:hidden border-t border-white/10 bg-[oklch(0.15_0.05_260)]">
           <div className="px-4 pt-2 pb-4 space-y-2">
             {navLinks.map((link) => (
               <Link

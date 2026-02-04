@@ -39,16 +39,16 @@ function Work() {
   ];
 
   return (
-    <div className="bg-linear-to-b from-[#FAFAFC] to-[#F5F6F9] py-12 sm:py-16 md:py-20">
+    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 text-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
             How It Works
           </h1>
-          <p className="text-center text-[#64748B] mt-4 text-base sm:text-lg md:text-xl px-4">
+          <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4">
             A simple, transparent process from start to finish
           </p>
         </div>
@@ -83,25 +83,25 @@ const StepCard = ({
   return (
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
-      className={cn("text-center scroll-scale-in", isVisible && "visible")}
+      className={cn("glass-panel p-6 rounded-2xl text-center scroll-scale-in flex flex-col items-center h-full", isVisible && "visible")}
     >
       <div className="relative inline-block mb-4 sm:mb-6">
-        <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+        <div className="bg-blue-600/20 backdrop-blur-md border border-blue-500/30 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-lg shadow-blue-500/10">
           <Icon
-            className="text-white w-8 h-8 sm:w-10 sm:h-10"
+            className="text-blue-300 w-8 h-8 sm:w-10 sm:h-10"
             strokeWidth={2}
           />
         </div>
-        <div className="absolute -top-2 -right-2 bg-white rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-2 border-[#6366F1]">
-          <span className="text-[#6366F1] font-bold text-xs sm:text-sm">
+        <div className="absolute -top-2 -right-2 bg-blue-600 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-4 border-[#0F172A] shadow-lg">
+          <span className="text-white font-bold text-xs sm:text-sm">
             {number}
           </span>
         </div>
       </div>
-      <h3 className="font-bold text-base sm:text-lg text-[#0F172A] mb-2 sm:mb-3">
+      <h3 className="font-bold text-base sm:text-lg text-white mb-2 sm:mb-3">
         {title}
       </h3>
-      <p className="text-[#64748B] text-xs sm:text-sm leading-relaxed px-2">
+      <p className="text-gray-300 text-xs sm:text-sm leading-relaxed px-2">
         {description}
       </p>
     </div>

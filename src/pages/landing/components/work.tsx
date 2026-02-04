@@ -83,16 +83,16 @@ const StepCard = ({
   return (
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
-      className={cn("text-center scroll-scale-in", isVisible && "visible")}
+      className={cn("glass-panel p-6 rounded-2xl text-center scroll-scale-in flex flex-col items-center h-full", isVisible && "visible")}
     >
       <div className="relative inline-block mb-4 sm:mb-6">
-        <div className="bg-blue-600/20 backdrop-blur-md border border-blue-500/30 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center">
+        <div className="bg-blue-600/20 backdrop-blur-md border border-blue-500/30 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-lg shadow-blue-500/10">
           <Icon
-            className="text-blue-400 w-8 h-8 sm:w-10 sm:h-10"
+            className="text-blue-300 w-8 h-8 sm:w-10 sm:h-10"
             strokeWidth={2}
           />
         </div>
-        <div className="absolute -top-2 -right-2 bg-blue-500 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-2 border-[oklch(0.15_0.05_260)]">
+        <div className="absolute -top-2 -right-2 bg-blue-600 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-4 border-[#0F172A] shadow-lg">
           <span className="text-white font-bold text-xs sm:text-sm">
             {number}
           </span>

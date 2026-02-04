@@ -78,11 +78,11 @@ const FeatureCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 shadow-lg flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up hover:bg-white/10 transition-colors",
+        "glass-panel rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up",
         isVisible && "visible"
       )}
     >
-      <div className="bg-blue-600 rounded-2xl p-3 sm:p-4 w-fit h-fit text-white shrink-0 shadow-lg shadow-blue-500/20">
+      <div className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 w-fit h-fit text-blue-300 shrink-0 shadow-lg shadow-blue-500/10 border border-blue-500/20">
         <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
       <div className="flex-1">

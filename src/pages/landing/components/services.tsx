@@ -86,11 +86,11 @@ const ServicesList = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 hover:bg-white/10 hover:border-white/20 hover:scale-105 transition-all duration-300 ease-in-out scroll-slide-up relative overflow-hidden",
+        "glass-panel rounded-2xl p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 scroll-slide-up relative overflow-hidden",
         isVisible && "visible"
       )}
     >
-      <span className="bg-blue-600/80 rounded-2xl p-3 sm:p-4 text-white w-fit shadow-lg shadow-blue-500/20">
+      <span className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 text-blue-300 w-fit shadow-lg shadow-blue-500/10">
         <div className="w-5 h-5 sm:w-6 sm:h-6">{icon}</div>
       </span>
       <p className="text-base sm:text-lg font-semibold text-white">
@@ -100,8 +100,8 @@ const ServicesList = ({
         {desc}
       </p>
       <Button
-        variant="outline"
-        className="border border-[#6366F1] rounded-3xl w-fit text-[#6366F1] hover:bg-linear-to-r hover:from-[#6366F1] hover:to-[#818CF8] hover:text-white hover:border-transparent text-sm sm:text-base mt-2 transition-all duration-300 ease-in-out"
+        variant="ghost"
+        className="glass-button rounded-full w-fit text-sm sm:text-base mt-2 px-6"
       >
         Learn More
       </Button>

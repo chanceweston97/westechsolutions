@@ -42,7 +42,7 @@ function Hero() {
   return (
     <div className="relative flex flex-col items-center justify-center min-h-[90vh] py-12 md:py-20 px-4 sm:px-6 lg:px-10 text-center gap-6 md:gap-10 overflow-hidden bg-[oklch(0.15_0.05_260)] text-white">
       <div className="absolute top-[10vh] right-[15vw] z-10 hidden lg:block animate-fade-in-up">
-        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-lg p-4 shadow-xl w-64 h-30 animate-float will-change-transform">
+        <div className="glass-panel p-4 w-64 h-30 animate-float will-change-transform rounded-lg">
           <div className="flex gap-2 mb-3">
             <div className="w-3 h-3 rounded-full bg-red-500"></div>
             <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
@@ -66,7 +66,7 @@ function Hero() {
       </div>
 
       <div className="absolute left-[5vw] top-[25vh] z-10 hidden lg:block animate-fade-in-up animation-delay-200">
-        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-4 shadow-lg shadow-purple-500/10 animate-float will-change-transform">
+        <div className="glass-panel p-4 w-fit h-fit animate-float will-change-transform rounded-2xl">
           <div className=" flex items-center gap-3 w-64 h-25">
             <div className="bg-blue-600/80 rounded-xl p-3 shrink-0 shadow-lg shadow-blue-500/30">
               <Code className="text-white w-6 h-6" />
@@ -87,7 +87,7 @@ function Hero() {
       </div>
 
       <div className="absolute right-[10vw] top-[35vh] z-10 hidden lg:block animate-fade-in-up animation-delay-400">
-        <div className="bg-white/5 backdrop-blur-lg border border-white/10 rounded-2xl p-4 shadow-lg animate-float will-change-transform">
+        <div className="glass-panel p-4 w-fit h-fit animate-float will-change-transform rounded-2xl">
           <div className=" flex items-center gap-3 w-64 h-25">
             <div className="bg-blue-600/80 rounded-xl p-3 shrink-0">
               <Zap className="text-white w-6 h-6" />
@@ -108,7 +108,7 @@ function Hero() {
       <p
         ref={badgeRef as React.RefObject<HTMLParagraphElement>}
         className={cn(
-          "bg-white z-10 text-[#6366F1] font-semibold rounded-3xl p-2 px-3 sm:px-4 text-xs sm:text-sm md:text-base shadow-lg scroll-slide-up",
+          "bg-white/10 backdrop-blur-md border border-white/10 z-10 text-blue-300 font-semibold rounded-full p-2 px-4 sm:px-5 text-xs sm:text-sm md:text-base shadow-lg scroll-slide-up",
           badgeVisible && "visible"
         )}
       >
@@ -146,36 +146,36 @@ function Hero() {
         )}
       >
         <Button
-          variant="outline"
-          className="bg-white rounded-3xl p-4 py-5 sm:p-4 md:p-6 font-bold flex items-center gap-2 text-sm sm:text-base md:text-[18px] lg:place-self-end"
+          variant="ghost"
+          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px] lg:place-self-end"
         >
-          <span className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-full text-white p-1.5 sm:p-2">
-            <Shield className="w-4 h-4 sm:w-5 sm:h-5" />
+          <span className="bg-blue-600/20 rounded-full text-blue-300 p-2">
+            <Shield className="w-5 h-5" />
           </span>
           <span className="hidden sm:inline">Secure & Reliable</span>
           <span className="sm:hidden">Secure</span>
         </Button>
         <Button
-          variant="outline"
-          className="bg-linear-to-r from-[#6366F1] to-[#818CF8] hover:opacity-90 hover:text-white text-white rounded-3xl p-3 sm:p-4 md:p-6 border-none flex items-center gap-2 text-sm sm:text-base md:text-[18px]"
+          variant="default"
+          className="primary-button rounded-full p-4 px-8 sm:p-5 sm:px-10 md:p-7 md:px-12 font-bold flex items-center gap-3 text-base sm:text-lg md:text-xl"
           onClick={NavigateToBooking}
         >
           Book a free session
-          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+          <ArrowRight className="w-5 h-5" />
         </Button>
         <Button
-          variant="outline"
-          className="bg-white rounded-3xl p-3 sm:p-4 md:p-6 flex items-center gap-2 text-sm sm:text-base md:text-[18px] border border-[#6366F1] text-[#6366F1] hover:bg-linear-to-r hover:from-[#6366F1] hover:to-[#818CF8] hover:text-white hover:border-transparent transition-all"
+          variant="ghost"
+          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px]"
         >
           Get Started
-          <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+          <ArrowRight className="w-5 h-5" />
         </Button>
         <Button
-          variant="outline"
-          className="bg-white rounded-3xl p-4 py-5 sm:p-4 md:p-6 font-bold flex items-center gap-2 text-sm sm:text-base md:text-[18px] lg:place-self-end"
+          variant="ghost"
+          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px] lg:place-self-end"
         >
-          <span className="bg-[#6366F1] rounded-full text-white p-1.5 sm:p-2">
-            <Cloud className="w-4 h-4 sm:w-5 sm:h-5" />
+          <span className="bg-blue-600/20 rounded-full text-blue-300 p-2">
+            <Cloud className="w-5 h-5" />
           </span>
           <span className="hidden sm:inline">Cloud Native</span>
           <span className="sm:hidden">Cloud</span>

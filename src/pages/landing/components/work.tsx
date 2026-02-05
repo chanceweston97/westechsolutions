@@ -52,10 +52,10 @@ function Work() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
             How It Works
           </h1>
-          <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4">
+          <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
             A simple, transparent process from start to finish
           </p>
         </div>
@@ -90,12 +90,15 @@ const StepCard = ({
   return (
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
-      className={cn("glass-panel p-6 rounded-2xl text-center scroll-scale-in flex flex-col items-center h-full", isVisible && "visible")}
+      className={cn(
+        "glass-panel p-6 rounded-2xl text-center scroll-scale-in flex flex-col items-center h-full hover:scale-105 transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)] group",
+        isVisible && "visible"
+      )}
     >
-      <div className="relative inline-block mb-4 sm:mb-6 group">
-        <div className="bg-blue-600/10 backdrop-blur-md border border-blue-500/20 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:border-blue-500/40 transition-all duration-300 group-hover:scale-110">
+      <div className="relative inline-block mb-4 sm:mb-6 group-hover:scale-110 transition-transform duration-300">
+        <div className="bg-blue-600/10 backdrop-blur-md border border-blue-500/20 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:border-blue-500/40 transition-all duration-300">
           <Icon
-            className="text-blue-400 w-8 h-8 sm:w-10 sm:h-10"
+            className="text-blue-400 w-8 h-8 sm:w-10 sm:h-10 group-hover:text-blue-300 transition-colors"
             strokeWidth={1.5}
           />
         </div>

@@ -84,7 +84,7 @@ function PaymentPlan() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
             Pricing
           </h1>
           <p className="text-center text-blue-100/80 mt-4 text-base sm:text-lg md:text-xl px-4">
@@ -129,25 +129,25 @@ const PricingCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 sm:p-8 flex flex-col relative h-full scroll-scale-in border-white/10 hover:border-blue-400/30 transition-colors duration-300",
+        "glass-panel p-6 sm:p-8 flex flex-col relative h-full scroll-scale-in border-white/10 hover:border-blue-400/30 transition-all duration-300 hover:scale-105 hover:shadow-[0_0_30px_-10px_rgba(59,130,246,0.4)] group",
         isVisible && "visible"
       )}
     >
       {badge && (
-        <div className="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-bold z-10 shadow-lg shadow-blue-500/20">
+        <div className="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-bold z-10 shadow-lg shadow-blue-500/20 animate-pulse">
           {badge}
         </div>
       )}
       <div className="flex flex-col gap-3 sm:gap-4 h-full text-center">
         <div>
-          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">
             {name}
           </h3>
           <p className="text-blue-200/70 text-xs sm:text-sm">{subtitle}</p>
         </div>
         <div className="my-3 sm:my-4">
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mx-auto">
+            <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mx-auto text-glow">
               {price}
             </span>
           </div>
@@ -169,8 +169,8 @@ const PricingCard = ({
           variant="outline"
           className={
             buttonStyle === "primary"
-              ? "bg-blue-600 hover:bg-blue-500 text-white rounded-xl p-4 sm:p-5 md:p-6 border-none mt-auto w-full text-sm sm:text-base"
-              : "glass-button hover:bg-white/10 text-white rounded-xl p-4 sm:p-5 md:p-6 border-white/10 mt-auto w-full text-sm sm:text-base"
+              ? "bg-blue-600 hover:bg-blue-500 text-white rounded-xl p-4 sm:p-5 md:p-6 border-none mt-auto w-full text-sm sm:text-base primary-button hover:scale-105 transition-all duration-300 shadow-lg"
+              : "glass-button hover:bg-white/10 text-white rounded-xl p-4 sm:p-5 md:p-6 border-white/10 mt-auto w-full text-sm sm:text-base hover:scale-105 transition-all duration-300"
           }
         >
           Get Started

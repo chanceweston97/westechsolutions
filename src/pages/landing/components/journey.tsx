@@ -41,7 +41,7 @@ function Journey() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-12 text-glow animate-gradient-x">
             Our Journey
           </h2>
         </div>
@@ -76,15 +76,15 @@ const JourneyCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 flex gap-6 items-start transition-shadow scroll-slide-left border-white/10 hover:border-blue-400/30",
+        "glass-panel p-6 flex gap-6 items-start transition-all duration-300 scroll-slide-left border-white/10 hover:border-blue-400/30 hover:scale-[1.02] hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)] group",
         isVisible && "visible"
       )}
     >
-      <div className="bg-blue-500/20 rounded-lg px-4 py-2 shrink-0 border border-blue-500/30">
-        <span className="text-blue-300 font-bold text-lg">{year}</span>
+      <div className="bg-blue-500/20 rounded-lg px-4 py-2 shrink-0 border border-blue-500/30 group-hover:bg-blue-500/30 transition-colors">
+        <span className="text-blue-300 font-bold text-lg group-hover:text-white transition-colors">{year}</span>
       </div>
       <div className="flex-1">
-        <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
+        <h3 className="text-2xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">{title}</h3>
         <p className="text-blue-100/70 leading-relaxed">{description}</p>
       </div>
     </div>

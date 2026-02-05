@@ -59,7 +59,7 @@ function Nav() {
           <div className="hidden lg:flex lg:items-center lg:space-x-4">
             <Button
               variant="ghost"
-              className="glass-button rounded-full px-6"
+              className="glass-button rounded-full px-6 hover:scale-105 transition-all duration-300"
             >
               <Slack className="w-4 h-4 mr-2" />
               Join Chat
@@ -67,7 +67,7 @@ function Nav() {
 
             <Button
               onClick={() => Navigate("/client")}
-              className="primary-button rounded-full px-6"
+              className="primary-button rounded-full px-6 hover:scale-105 transition-all duration-300 shadow-lg"
             >
               Client Area
             </Button>
@@ -91,7 +91,7 @@ function Nav() {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden border-t border-white/10 bg-[oklch(0.15_0.05_260)]">
+        <div className="md:hidden border-t border-white/10 bg-[oklch(0.15_0.05_260)] backdrop-blur-xl">
           <div className="px-4 pt-2 pb-4 space-y-2">
             {navLinks.map((link) => (
               <Link
@@ -99,25 +99,25 @@ function Nav() {
                 to={link.to}
                 onClick={closeMobileMenu}
                 className={cn(
-                  "block px-3 py-2 rounded-lg text-base hover:bg-gray-900 transition-colors",
-                  pathname === link.to && "font-bold bg-gray-900"
+                  "block px-3 py-2 rounded-lg text-base text-gray-300 hover:text-white hover:bg-white/10 transition-colors",
+                  pathname === link.to && "font-bold text-white bg-white/10"
                 )}
               >
                 {link.label}
               </Link>
             ))}
 
-            <div className="pt-4 space-y-2 border-t border-gray-800">
+            <div className="pt-4 space-y-2 border-t border-white/10">
               <Button
                 variant="outline"
-                className="w-full border border-white rounded-3xl text-white bg-black hover:text-white hover:bg-white/10 justify-center"
+                className="w-full glass-button rounded-3xl justify-center"
                 onClick={closeMobileMenu}
               >
                 <Slack className="w-4 h-4" />
                 <span className="ml-2">Join Chat</span>
               </Button>
               <Button
-                className="w-full bg-[#1E293B] rounded-3xl hover:bg-[#1E293B]/90"
+                className="w-full primary-button rounded-3xl"
                 onClick={closeMobileMenu}
               >
                 Client Area

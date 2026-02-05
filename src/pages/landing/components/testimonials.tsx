@@ -44,7 +44,7 @@ function Testimonials() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
             Client Testimonials
           </h1>
           <p className="text-center text-blue-100 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
@@ -87,19 +87,19 @@ const TestimonialCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 sm:p-8 flex flex-col space-y-4 sm:space-y-6 relative scroll-scale-in",
+        "glass-panel p-6 sm:p-8 flex flex-col space-y-4 sm:space-y-6 relative scroll-scale-in hover:border-blue-500/30 transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)] group",
         isVisible && "visible"
       )}
     >
-      <div className="text-blue-500/20 text-5xl sm:text-6xl md:text-7xl font-light leading-none absolute top-3 left-4 sm:top-4 sm:left-6">
+      <div className="text-blue-500/20 text-5xl sm:text-6xl md:text-7xl font-light leading-none absolute top-3 left-4 sm:top-4 sm:left-6 group-hover:text-blue-500/30 transition-colors">
         <Quote />
       </div>
       <p className="text-sm sm:text-base text-blue-100 leading-relaxed mt-6 sm:mt-8 relative z-10 italic font-medium">
         "{quote}"
       </p>
       <div className="flex items-center space-x-3 sm:space-x-4 mt-auto">
-        <div className="bg-blue-600/20 rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 border border-blue-500/30">
-          <span className="text-blue-300 font-bold text-base sm:text-lg">
+        <div className="bg-blue-600/20 rounded-full w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center shrink-0 border border-blue-500/30 group-hover:border-blue-500/50 group-hover:bg-blue-600/30 transition-all">
+          <span className="text-blue-300 font-bold text-base sm:text-lg group-hover:text-white transition-colors">
             {initial}
           </span>
         </div>

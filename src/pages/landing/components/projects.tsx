@@ -43,7 +43,7 @@ function Projects() {
           isVisible && "visible"
         )}
       >
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
           Featured Projects
         </h1>
         <p className="text-center text-blue-100 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
@@ -54,7 +54,7 @@ function Projects() {
           {projects.map((project, index) => (
             <div 
               key={index}
-              className="group glass-panel p-6 flex flex-col"
+              className="group glass-panel p-6 flex flex-col hover:border-blue-500/30 transition-all duration-300 hover:shadow-[0_0_30px_-5px_rgba(59,130,246,0.3)]"
             >
               <div className={`h-40 w-full rounded-xl bg-white/5 border ${project.color} mb-6 flex items-center justify-center group-hover:bg-white/10 transition-colors`}>
                 <div className="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform duration-300">
@@ -67,7 +67,7 @@ function Projects() {
               
               <div className="flex flex-wrap gap-2 mt-auto">
                 {project.tags.map(tag => (
-                  <span key={tag} className="px-3 py-1 bg-blue-500/10 rounded-full text-xs font-medium text-blue-200 border border-blue-500/20">
+                  <span key={tag} className="px-3 py-1 bg-blue-500/10 rounded-full text-xs font-medium text-blue-200 border border-blue-500/20 group-hover:border-blue-500/40 transition-colors">
                     {tag}
                   </span>
                 ))}

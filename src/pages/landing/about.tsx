@@ -1,6 +1,6 @@
 import Values from "./components/values";
 import Journey from "./components/journey";
-import ReadySection from "./components/ready-section";
+import Ready from "./components/ready";
 import AboutHero from "./components/aboutHero";
 
 function About() {
@@ -9,7 +9,7 @@ function About() {
       <AboutHero />
       <Values />
       <Journey />
-      <ReadySection />
+      <Ready />
     </div>
   );
 }

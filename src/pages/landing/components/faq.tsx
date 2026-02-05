@@ -65,7 +65,7 @@ function FAQ() {
           <h2
             ref={titleRef as React.RefObject<HTMLHeadingElement>}
             className={cn(
-              "text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-8 sm:mb-10 md:mb-12 px-4 scroll-slide-up",
+              "text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-8 sm:mb-10 md:mb-12 px-4 scroll-slide-up text-glow animate-gradient-x",
               titleVisible && "visible"
             )}
           >
@@ -99,7 +99,7 @@ function FAQ() {
             ctaVisible && "visible"
           )}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white px-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white px-4 text-glow">
             Still Have Questions?
           </h2>
           <p className="text-base sm:text-lg text-blue-100/80 max-w-2xl mx-auto px-4">
@@ -107,11 +107,11 @@ function FAQ() {
             custom quote.
           </p>
           <Button
-            className="glass-button hover:bg-white/10 text-white rounded-xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg mt-4 border-white/10"
+            className="bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg mt-4 border-none primary-button hover:scale-105 transition-all duration-300 group"
             onClick={() => Navigate("/book-consultation")}
           >
             Book Free Consultation
-            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
           </Button>
         </div>
       </div>
@@ -141,7 +141,7 @@ const FAQItem = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel rounded-xl shadow-md overflow-hidden transition-all duration-300 scroll-slide-up border-white/10 hover:border-blue-400/30",
+        "glass-panel rounded-xl shadow-md overflow-hidden transition-all duration-300 scroll-slide-up border-white/10 hover:border-blue-400/30 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)] group",
         isVisible && "visible"
       )}
     >

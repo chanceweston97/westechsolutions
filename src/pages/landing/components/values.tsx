@@ -60,7 +60,7 @@ function Values() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4 text-glow animate-gradient-x">
             Our Values
           </h2>
           <p className="text-lg text-center text-blue-200/80 mb-12">
@@ -98,14 +98,14 @@ const ValueCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 shadow-md transition-shadow scroll-scale-in border-white/10 hover:border-blue-400/30 hover:bg-white/5",
+        "glass-panel p-6 shadow-md transition-all duration-300 scroll-scale-in border-white/10 hover:border-blue-400/30 hover:bg-white/5 hover:scale-105 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)] group",
         isVisible && "visible"
       )}
     >
-      <div className="bg-blue-500/20 rounded-lg p-3 w-fit mb-4">
-        <Icon className="w-6 h-6 text-blue-300" />
+      <div className="bg-blue-500/20 rounded-lg p-3 w-fit mb-4 group-hover:bg-blue-500/30 transition-colors">
+        <Icon className="w-6 h-6 text-blue-300 group-hover:text-white transition-colors" />
       </div>
-      <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+      <h3 className="text-xl font-bold text-white mb-2 group-hover:text-blue-300 transition-colors">{title}</h3>
       <p className="text-blue-100/70 leading-relaxed">{description}</p>
     </div>
   );

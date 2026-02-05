@@ -22,8 +22,15 @@ function AboutHero() {
   });
 
   return (
-    <div className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-blue-50/30 to-white">
-      <div className="max-w-7xl mx-auto">
+    <div className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
           <div
             ref={leftRef as React.RefObject<HTMLDivElement>}
@@ -32,21 +39,21 @@ function AboutHero() {
               leftVisible && "visible"
             )}
           >
-            <div className="inline-block bg-white rounded-full px-3 sm:px-4 py-2 shadow-md">
-              <span className="text-xs sm:text-sm font-semibold text-gray-700">
+            <div className="inline-block glass-panel px-3 sm:px-4 py-2 border-blue-500/20">
+              <span className="text-xs sm:text-sm font-semibold text-blue-300">
                 ABOUT US
               </span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-[#0F172A] leading-tight">
+            <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-bold text-white leading-tight">
               Building Excellence
               <br />
-              <span className="bg-linear-to-r from-purple-500 to-blue-500 bg-clip-text text-transparent">
+              <span className="text-blue-400">
                 Since 2016
               </span>
             </h1>
 
-            <div className="space-y-3 sm:space-y-4 text-base sm:text-lg text-gray-700 leading-relaxed">
+            <div className="space-y-3 sm:space-y-4 text-base sm:text-lg text-blue-100/80 leading-relaxed">
               <p>
                 With 8 years of professional software engineering experience,
                 we've helped dozens of companies build and scale their digital
@@ -59,9 +66,9 @@ function AboutHero() {
               </p>
             </div>
 
-            <Button className="bg-linear-to-r from-[#6366F1] to-[#818CF8] hover:opacity-90 text-white rounded-3xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg w-full sm:w-auto">
+            <Button className="bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg shadow-blue-500/20 w-full sm:w-auto border-none primary-button hover:scale-105 transition-all duration-300 group">
               Work With Us
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5" />
+              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </div>
 
@@ -72,17 +79,17 @@ function AboutHero() {
               rightVisible && "visible"
             )}
           >
-            <div className="relative rounded-2xl overflow-hidden">
+            <div className="relative rounded-2xl overflow-hidden glass-panel border-white/10 p-2">
               <img
                 src={Image}
                 alt="Team working on laptops"
                 className="rounded-xl w-full h-auto"
               />
 
-              <div className="absolute bottom-4 sm:bottom-6 right-0 bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-xl p-3 sm:p-4 shadow-2xl">
+              <div className="absolute bottom-6 sm:bottom-8 right-4 glass-panel p-3 sm:p-4 border-white/20 bg-black/40 backdrop-blur-xl">
                 <div className="text-white">
                   <div className="text-2xl sm:text-3xl font-bold">8+</div>
-                  <div className="text-xs sm:text-sm font-medium">Years</div>
+                  <div className="text-xs sm:text-sm font-medium text-blue-200">Years</div>
                 </div>
               </div>
             </div>
@@ -91,7 +98,7 @@ function AboutHero() {
         <div
           ref={statsRef as React.RefObject<HTMLDivElement>}
           className={cn(
-            "flex flex-wrap gap-6 sm:gap-8 pt-6 sm:pt-8 justify-center scroll-slide-up",
+            "flex flex-wrap gap-6 sm:gap-8 pt-12 sm:pt-16 justify-center scroll-slide-up",
             statsVisible && "visible"
           )}
         >
@@ -157,11 +164,11 @@ const Qualities = ({ value, title }: { value: number; title: string }) => {
   };
 
   return (
-    <div ref={elementRef} className="text-center">
-      <span className="bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent font-bold text-2xl sm:text-3xl md:text-4xl block">
+    <div ref={elementRef} className="text-center glass-panel p-6 rounded-xl border-white/5 min-w-[160px] hover:bg-white/10 transition-all duration-300 hover:scale-105 hover:border-blue-500/30 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)]">
+      <span className="text-white font-bold text-2xl sm:text-3xl md:text-4xl block text-glow">
         {count}+
       </span>
-      <p className="text-[#64748B] text-xs sm:text-sm mt-1">{title}</p>
+      <p className="text-blue-200/70 text-xs sm:text-sm mt-1">{title}</p>
     </div>
   );
 };

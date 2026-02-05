@@ -48,7 +48,7 @@ function ChooseUs() {
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
             Why Choose Us
           </h1>
           <p className="text-center text-blue-100 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
@@ -85,15 +85,15 @@ const FeatureCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up",
+        "glass-panel p-6 sm:p-8 flex flex-col sm:flex-row gap-4 sm:space-x-4 scroll-slide-up hover:scale-105 transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)] group",
         isVisible && "visible"
       )}
     >
-      <div className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 w-fit h-fit text-blue-300 shrink-0 shadow-lg shadow-blue-500/10">
+      <div className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 w-fit h-fit text-blue-300 shrink-0 shadow-lg shadow-blue-500/10 group-hover:bg-blue-600/30 group-hover:text-white transition-colors">
         <Icon className="w-6 h-6 sm:w-7 sm:h-7" />
       </div>
       <div className="flex-1">
-        <h3 className="font-bold text-base sm:text-lg text-white mb-2">
+        <h3 className="font-bold text-base sm:text-lg text-white mb-2 group-hover:text-blue-300 transition-colors">
           {title}
         </h3>
         <p className="text-sm sm:text-base text-blue-100 leading-relaxed font-medium">

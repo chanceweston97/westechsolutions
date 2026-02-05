@@ -56,12 +56,12 @@ function Hero() {
       <h1
         ref={headingRef as React.RefObject<HTMLHeadingElement>}
         className={cn(
-          "font-extrabold tracking-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl z-10 text-white max-w-6xl px-4 scroll-slide-up leading-[1.1] drop-shadow-2xl",
+          "font-extrabold tracking-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl z-10 text-white max-w-6xl px-4 scroll-slide-up leading-[1.1] drop-shadow-2xl text-glow",
           headingVisible && "visible"
         )}
       >
         Build professional software{" "}
-        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 to-indigo-300 block sm:inline z-10">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-indigo-200 to-blue-300 block sm:inline z-10 animate-gradient-x bg-[length:200%_auto]">
           that grows with your business.
         </span>
       </h1>

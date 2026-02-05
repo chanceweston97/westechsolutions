@@ -26,20 +26,20 @@ function Ready() {
       <div
         ref={elementRef as React.RefObject<HTMLDivElement>}
         className={cn(
-          "relative max-w-4xl mx-auto text-center flex flex-col items-center gap-8 z-10 rounded-3xl p-12 scroll-scale-in bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl",
+          "relative max-w-4xl mx-auto text-center flex flex-col items-center gap-8 z-10 rounded-3xl p-12 scroll-scale-in bg-white/5 backdrop-blur-lg border border-white/10 shadow-2xl glass-panel",
           isVisible && "visible"
         )}
       >
-        <h1 className="text-5xl md:text-6xl font-extrabold text-white">
+        <h1 className="text-5xl md:text-6xl font-extrabold text-white text-glow animate-gradient-x">
           Ready to Get Started?
         </h1>
-        <p className="text-xl md:text-2xl text-white/90 max-w-2xl">
+        <p className="text-xl md:text-2xl text-white/90 max-w-2xl font-medium">
           Let's discuss your project and bring your ideas to life
         </p>
         <div className="flex flex-col sm:flex-row gap-4 mt-4">
           <Button
             variant="outline"
-            className="bg-blue-600 hover:bg-blue-700 text-white rounded-3xl flex items-center gap-4 p-6 text-[18px] border-none shadow-lg shadow-blue-500/30"
+            className="primary-button rounded-3xl flex items-center gap-4 p-6 text-[18px] border-none shadow-lg shadow-blue-500/30 hover:scale-105 transition-all duration-300"
             onClick={NavigateToBooking}
           >
             Book a Free Consultation
@@ -47,7 +47,7 @@ function Ready() {
           </Button>
           <Button
             variant="outline"
-            className="bg-white/10 text-white hover:bg-white/20 rounded-3xl p-6 flex items-center gap-2 text-[18px] border border-white/20 backdrop-blur-sm shadow-lg"
+            className="glass-button rounded-3xl p-6 flex items-center gap-2 text-[18px] border border-white/20 backdrop-blur-sm shadow-lg hover:scale-105 transition-all duration-300"
             onClick={() => Navigate("/contact")}
           >
             Contact Us

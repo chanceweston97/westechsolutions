@@ -89,8 +89,15 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
   const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-blue-50/30 to-white">
-      <div className="max-w-4xl mx-auto">
+    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
         <div
           ref={progressRef as React.RefObject<HTMLDivElement>}
           className={cn(
@@ -105,8 +112,8 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                   className={cn(
                     "w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-semibold transition-colors text-sm sm:text-base",
                     step.active
-                      ? "bg-linear-to-br from-[#6366F1] to-[#818CF8] text-white"
-                      : "bg-gray-200 text-gray-500"
+                      ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)]"
+                      : "bg-white/10 text-gray-400 border border-white/10"
                   )}
                 >
                   {step.number}
@@ -114,7 +121,7 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                 <span
                   className={cn(
                     "mt-1 sm:mt-2 text-xs sm:text-sm font-medium",
-                    step.active ? "text-[#0F172A]" : "text-gray-400"
+                    step.active ? "text-white" : "text-gray-500"
                   )}
                 >
                   {step.label}
@@ -124,7 +131,7 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                 <div
                   className={cn(
                     "w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4",
-                    step.active ? "bg-[#6366F1]" : "bg-gray-300"
+                    step.active ? "bg-blue-500" : "bg-white/10"
                   )}
                 />
               )}
@@ -135,32 +142,32 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
         <div
           ref={calendarRef as React.RefObject<HTMLDivElement>}
           className={cn(
-            "bg-linear-to-br from-purple-50 via-indigo-50 to-blue-50 rounded-2xl shadow-lg p-4 sm:p-6 md:p-8 scroll-scale-in",
+            "glass-panel rounded-2xl p-4 sm:p-6 md:p-8 scroll-scale-in",
             calendarVisible && "visible"
           )}
         >
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between mb-4 sm:mb-6 gap-4">
             <div className="flex items-center gap-2 sm:gap-3">
-              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-[#6366F1]" />
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              <Calendar className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
+              <h2 className="text-xl sm:text-2xl font-bold text-white text-glow">
                 Select a Date
               </h2>
             </div>
             <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
               <button
                 onClick={handlePreviousMonth}
-                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
+                className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
               >
-                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
+                <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
-              <span className="text-sm sm:text-base text-gray-600 font-medium">
+              <span className="text-sm sm:text-base text-gray-300 font-medium">
                 {monthNames[month]} {year}
               </span>
               <button
                 onClick={handleNextMonth}
-                className="p-2 hover:bg-white/50 rounded-lg transition-colors"
+                className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
               >
-                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 text-gray-600" />
+                <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
             </div>
           </div>
@@ -170,7 +177,7 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
               {dayNames.map((day) => (
                 <div
                   key={day}
-                  className="text-center font-bold text-xs sm:text-sm text-[#0F172A] py-1 sm:py-2"
+                  className="text-center font-bold text-xs sm:text-sm text-gray-400 py-1 sm:py-2"
                 >
                   {day}
                 </div>
@@ -196,11 +203,11 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                     key={day}
                     onClick={() => handleDateClick(day)}
                     className={cn(
-                      "h-10 sm:h-12 rounded-lg transition-all font-medium text-sm sm:text-base",
+                      "h-10 sm:h-12 rounded-lg transition-all font-medium text-sm sm:text-base hover:scale-105 duration-300",
                       isSelected
-                        ? "bg-[#6366F1] text-white shadow-md"
-                        : "bg-white hover:bg-purple-100 text-[#0F172A]",
-                      isBold && !isSelected && "font-bold"
+                        ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)] scale-105"
+                        : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/5 hover:shadow-[0_0_10px_rgba(59,130,246,0.2)]",
+                      isBold && !isSelected && "font-bold text-white"
                     )}
                   >
                     {day}

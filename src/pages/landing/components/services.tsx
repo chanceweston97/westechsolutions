@@ -27,7 +27,7 @@ function Services({ noTitle }: { noTitle?: boolean }) {
           titleVisible && "visible"
         )}
       >
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
           Services
         </h1>
         <p className="text-center text-blue-100 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
@@ -95,14 +95,14 @@ const ServicesList = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 scroll-slide-up relative overflow-hidden",
+        "glass-panel p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 scroll-slide-up relative overflow-hidden group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)]",
         isVisible && "visible"
       )}
     >
-      <span className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 text-blue-300 w-fit shadow-lg shadow-blue-500/10">
+      <span className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 text-blue-300 w-fit shadow-lg shadow-blue-500/10 group-hover:scale-110 transition-transform duration-300 group-hover:bg-blue-600/30 group-hover:text-white">
         <div className="w-5 h-5 sm:w-6 sm:h-6">{icon}</div>
       </span>
-      <p className="text-base sm:text-lg font-bold text-white">
+      <p className="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
         {title}
       </p>
       <p className="text-sm sm:text-base text-blue-100 leading-relaxed font-medium">
@@ -110,9 +110,9 @@ const ServicesList = ({
       </p>
       <Button
         variant="ghost"
-        className="text-blue-400 hover:text-white hover:bg-blue-600/20 p-0 h-auto font-semibold flex items-center gap-2 w-fit transition-colors"
+        className="text-blue-400 hover:text-white hover:bg-blue-600/20 p-0 h-auto font-semibold flex items-center gap-2 w-fit transition-all group/btn"
       >
-        Learn More <ArrowRight className="w-4 h-4" />
+        Learn More <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
       </Button>
     </div>
   );

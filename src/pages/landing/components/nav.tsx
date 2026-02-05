@@ -19,6 +19,8 @@ function Nav() {
     Navigate("/client");
   };
 
+  const scrollToTop = () => window.scrollTo(0, 0);
+
   const navLinks = [
     { to: "/", label: "Home" },
     { to: "/services", label: "Services" },
@@ -46,6 +48,7 @@ function Nav() {
               <Link
                 key={link.to}
                 to={link.to}
+                onClick={scrollToTop}
                 className={cn(
                   "text-lg hover:text-blue-300 transition-colors font-medium text-blue-100/80",
                   pathname === link.to && "font-bold text-white"
@@ -97,7 +100,10 @@ function Nav() {
               <Link
                 key={link.to}
                 to={link.to}
-                onClick={closeMobileMenu}
+                onClick={() => {
+                  scrollToTop();
+                  setIsMobileMenuOpen(false);
+                }}
                 className={cn(
                   "block px-3 py-2 rounded-lg text-base text-gray-300 hover:text-white hover:bg-white/10 transition-colors",
                   pathname === link.to && "font-bold text-white bg-white/10"

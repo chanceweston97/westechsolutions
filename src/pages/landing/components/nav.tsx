@@ -47,8 +47,8 @@ function Nav() {
                 key={link.to}
                 to={link.to}
                 className={cn(
-                  "text-lg hover:text-blue-400 transition-colors",
-                  pathname === link.to && "font-bold text-blue-400"
+                  "text-lg hover:text-blue-300 transition-colors font-medium text-blue-100/80",
+                  pathname === link.to && "font-bold text-white"
                 )}
               >
                 {link.label}
@@ -58,16 +58,16 @@ function Nav() {
 
           <div className="hidden lg:flex lg:items-center lg:space-x-4">
             <Button
-              variant="outline"
-              className="border border-white/20 rounded-3xl text-white bg-white/5 hover:text-white hover:bg-white/10 backdrop-blur-sm"
+              variant="ghost"
+              className="glass-button rounded-full px-6"
             >
-              <Slack className="w-4 h-4" />
-              <span className="ml-2">Join Chat</span>
+              <Slack className="w-4 h-4 mr-2" />
+              Join Chat
             </Button>
 
             <Button
               onClick={() => Navigate("/client")}
-              className="bg-blue-600 rounded-3xl hover:bg-blue-700 text-white border-none shadow-lg shadow-blue-500/20"
+              className="primary-button rounded-full px-6"
             >
               Client Area
             </Button>

@@ -71,16 +71,23 @@ function PaymentPlan() {
   ];
 
   return (
-    <div className="bg-linear-to-b from-[#FAFAFC] to-[#F5F6F9] py-12 sm:py-16 md:py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    <div className="relative bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] right-[-10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] left-[-10%] w-[40vw] h-[40vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
             Pricing
           </h1>
-          <p className="text-center text-[#64748B] mt-4 text-base sm:text-lg md:text-xl px-4">
+          <p className="text-center text-blue-100/80 mt-4 text-base sm:text-lg md:text-xl px-4">
             Choose the plan that fits your needs
           </p>
         </div>
@@ -122,37 +129,37 @@ const PricingCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-linear-to-br from-white via-purple-50/30 to-indigo-50/30 rounded-2xl p-6 sm:p-8 shadow-lg shadow-purple-200/30 flex flex-col relative h-full scroll-scale-in border border-purple-100/50",
+        "glass-panel p-6 sm:p-8 flex flex-col relative h-full scroll-scale-in border-white/10 hover:border-blue-400/30 transition-colors duration-300",
         isVisible && "visible"
       )}
     >
       {badge && (
-        <div className="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-bold z-10">
+        <div className="absolute -top-3 sm:-top-4 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-3 sm:px-4 py-1 rounded-full text-xs sm:text-sm font-bold z-10 shadow-lg shadow-blue-500/20">
           {badge}
         </div>
       )}
       <div className="flex flex-col gap-3 sm:gap-4 h-full text-center">
         <div>
-          <h3 className="text-2xl sm:text-3xl font-bold text-[#0F172A] mb-2">
+          <h3 className="text-2xl sm:text-3xl font-bold text-white mb-2">
             {name}
           </h3>
-          <p className="text-[#64748B] text-xs sm:text-sm">{subtitle}</p>
+          <p className="text-blue-200/70 text-xs sm:text-sm">{subtitle}</p>
         </div>
         <div className="my-3 sm:my-4">
           <div className="flex items-baseline gap-2">
-            <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-[#0F172A] mx-auto">
+            <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-white mx-auto">
               {price}
             </span>
           </div>
-          <p className="text-[#64748B] text-xs sm:text-sm mt-1">{priceLabel}</p>
+          <p className="text-blue-200/70 text-xs sm:text-sm mt-1">{priceLabel}</p>
         </div>
         <div className="flex flex-col gap-2 sm:gap-3 my-3 sm:my-4 grow">
           {features.map((feature, index) => (
             <div key={index} className="flex items-start gap-2 sm:gap-3">
-              <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-full p-1 shrink-0 mt-0.5">
-                <Check className="text-white w-3 h-3 sm:w-4 sm:h-4" />
+              <div className="bg-blue-500/20 rounded-full p-1 shrink-0 mt-0.5">
+                <Check className="text-blue-400 w-3 h-3 sm:w-4 sm:h-4" />
               </div>
-              <span className="text-[#64748B] text-xs sm:text-sm leading-relaxed text-left">
+              <span className="text-blue-100/80 text-xs sm:text-sm leading-relaxed text-left">
                 {feature}
               </span>
             </div>
@@ -162,8 +169,8 @@ const PricingCard = ({
           variant="outline"
           className={
             buttonStyle === "primary"
-              ? "bg-linear-to-r from-[#6366F1] to-[#818CF8] text-white rounded-3xl p-4 sm:p-5 md:p-6 border-none hover:opacity-90 mt-auto w-full text-sm sm:text-base"
-              : "bg-white text-[#6366F1] rounded-3xl p-4 sm:p-5 md:p-6 border border-[#6366F1] hover:bg-gray-50 mt-auto w-full text-sm sm:text-base"
+              ? "bg-blue-600 hover:bg-blue-500 text-white rounded-xl p-4 sm:p-5 md:p-6 border-none mt-auto w-full text-sm sm:text-base"
+              : "glass-button hover:bg-white/10 text-white rounded-xl p-4 sm:p-5 md:p-6 border-white/10 mt-auto w-full text-sm sm:text-base"
           }
         >
           Get Started

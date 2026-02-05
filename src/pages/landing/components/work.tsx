@@ -39,8 +39,15 @@ function Work() {
   ];
 
   return (
-    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10">
+    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 text-white relative overflow-hidden">
+      {/* Modern Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[30%] left-[20%] w-[35vw] h-[35vw] bg-blue-600/15 rounded-full blur-[100px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[10%] w-[40vw] h-[40vw] bg-indigo-600/15 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
@@ -85,14 +92,14 @@ const StepCard = ({
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn("glass-panel p-6 rounded-2xl text-center scroll-scale-in flex flex-col items-center h-full", isVisible && "visible")}
     >
-      <div className="relative inline-block mb-4 sm:mb-6">
-        <div className="bg-blue-600/20 backdrop-blur-md border border-blue-500/30 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center shadow-lg shadow-blue-500/10">
+      <div className="relative inline-block mb-4 sm:mb-6 group">
+        <div className="bg-blue-600/10 backdrop-blur-md border border-blue-500/20 rounded-2xl p-3 sm:p-4 w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:border-blue-500/40 transition-all duration-300 group-hover:scale-110">
           <Icon
-            className="text-blue-300 w-8 h-8 sm:w-10 sm:h-10"
-            strokeWidth={2}
+            className="text-blue-400 w-8 h-8 sm:w-10 sm:h-10"
+            strokeWidth={1.5}
           />
         </div>
-        <div className="absolute -top-2 -right-2 bg-blue-600 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-4 border-[#0F172A] shadow-lg">
+        <div className="absolute -top-2 -right-2 bg-blue-600 rounded-full w-7 h-7 sm:w-8 sm:h-8 flex items-center justify-center border-4 border-[oklch(0.15_0.05_260)] shadow-lg">
           <span className="text-white font-bold text-xs sm:text-sm">
             {number}
           </span>
@@ -101,7 +108,7 @@ const StepCard = ({
       <h3 className="font-bold text-base sm:text-lg text-white mb-2 sm:mb-3">
         {title}
       </h3>
-      <p className="text-gray-300 text-xs sm:text-sm leading-relaxed px-2">
+      <p className="text-gray-400 text-xs sm:text-sm leading-relaxed px-2">
         {description}
       </p>
     </div>

@@ -52,13 +52,20 @@ function FAQ() {
   });
 
   return (
-    <div className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-[#EEF2FF] to-[#FAF5FF] overflow-hidden">
-      <div className="max-w-4xl mx-auto">
+    <div className="relative py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[-10%] w-[40vw] h-[40vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[-10%] w-[40vw] h-[40vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
         <div className="mb-8 sm:mb-12 md:mb-16">
           <h2
             ref={titleRef as React.RefObject<HTMLHeadingElement>}
             className={cn(
-              "text-3xl sm:text-4xl md:text-5xl font-bold text-center bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent mb-8 sm:mb-10 md:mb-12 px-4 scroll-slide-up",
+              "text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-8 sm:mb-10 md:mb-12 px-4 scroll-slide-up",
               titleVisible && "visible"
             )}
           >
@@ -92,19 +99,19 @@ function FAQ() {
             ctaVisible && "visible"
           )}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent px-4">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-white px-4">
             Still Have Questions?
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto px-4">
+          <p className="text-base sm:text-lg text-blue-100/80 max-w-2xl mx-auto px-4">
             Schedule a free consultation to discuss your project and get a
             custom quote.
           </p>
           <Button
-            className="bg-linear-to-r from-[#0F172A] to-[#1E293B] hover:opacity-90 text-white rounded-3xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg mt-4"
+            className="glass-button hover:bg-white/10 text-white rounded-xl px-6 sm:px-8 py-4 sm:py-5 md:py-6 text-base sm:text-lg font-semibold shadow-lg mt-4 border-white/10"
             onClick={() => Navigate("/book-consultation")}
           >
             Book Free Consultation
-            <Calendar className="w-4 h-4 sm:w-5 sm:h-5" />
+            <Calendar className="w-4 h-4 sm:w-5 sm:h-5 ml-2" />
           </Button>
         </div>
       </div>
@@ -134,27 +141,27 @@ const FAQItem = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-linear-to-br from-white via-purple-50/30 to-indigo-50/30 rounded-lg shadow-md shadow-purple-200/20 overflow-hidden transition-all duration-200 scroll-slide-up border border-purple-100/50 hover:shadow-lg hover:shadow-purple-300/40",
+        "glass-panel rounded-xl shadow-md overflow-hidden transition-all duration-300 scroll-slide-up border-white/10 hover:border-blue-400/30",
         isVisible && "visible"
       )}
     >
       <button
         onClick={() => toggleItem(index)}
-        className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left hover:bg-gray-50 transition-colors"
+        className="w-full px-4 sm:px-6 py-4 sm:py-5 flex items-center justify-between text-left hover:bg-white/5 transition-colors"
       >
-        <span className="text-base sm:text-lg font-semibold text-[#0F172A] pr-3 sm:pr-4">
+        <span className="text-base sm:text-lg font-semibold text-white pr-3 sm:pr-4">
           {item.question}
         </span>
         <ChevronDown
           className={cn(
-            "w-4 h-4 sm:w-5 sm:h-5 text-gray-600 shrink-0 transition-transform duration-200",
+            "w-4 h-4 sm:w-5 sm:h-5 text-blue-300 shrink-0 transition-transform duration-200",
             openIndex === index && "transform rotate-180"
           )}
         />
       </button>
       {openIndex === index && (
         <div className="px-4 sm:px-6 pb-4 sm:pb-5 pt-0">
-          <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+          <p className="text-sm sm:text-base text-blue-100/70 leading-relaxed">
             {item.answer}
           </p>
         </div>

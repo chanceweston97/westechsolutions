@@ -28,13 +28,20 @@ function Journey() {
   });
 
   return (
-    <div className="py-20 px-4 sm:px-6 lg:px-8 bg-white">
-      <div className="max-w-4xl mx-auto">
+    <div className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] right-[20%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[20%] left-[10%] w-[40vw] h-[40vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-4xl mx-auto relative z-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent mb-12">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-12">
             Our Journey
           </h2>
         </div>
@@ -69,16 +76,16 @@ const JourneyCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-linear-to-br from-white via-purple-50/30 to-indigo-50/30 rounded-lg shadow-md shadow-purple-200/20 p-6 flex gap-6 items-start hover:shadow-lg hover:shadow-purple-300/40 transition-shadow scroll-slide-left border border-purple-100/50",
+        "glass-panel p-6 flex gap-6 items-start transition-shadow scroll-slide-left border-white/10 hover:border-blue-400/30",
         isVisible && "visible"
       )}
     >
-      <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-lg px-4 py-2 shrink-0">
-        <span className="text-white font-bold text-lg">{year}</span>
+      <div className="bg-blue-500/20 rounded-lg px-4 py-2 shrink-0 border border-blue-500/30">
+        <span className="text-blue-300 font-bold text-lg">{year}</span>
       </div>
       <div className="flex-1">
-        <h3 className="text-2xl font-bold text-[#0F172A] mb-2">{title}</h3>
-        <p className="text-gray-600 leading-relaxed">{description}</p>
+        <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
+        <p className="text-blue-100/70 leading-relaxed">{description}</p>
       </div>
     </div>
   );

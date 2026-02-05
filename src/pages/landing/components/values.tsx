@@ -47,16 +47,23 @@ function Values() {
   });
 
   return (
-    <div className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-[#EEF2FF] to-[#FAF5FF]">
-      <div className="max-w-6xl mx-auto">
+    <div className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div
           ref={titleRef as React.RefObject<HTMLDivElement>}
           className={cn("scroll-slide-up", titleVisible && "visible")}
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-center bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-center text-white mb-4">
             Our Values
           </h2>
-          <p className="text-lg text-center text-gray-600 mb-12">
+          <p className="text-lg text-center text-blue-200/80 mb-12">
             The principles that guide everything we do
           </p>
         </div>
@@ -91,15 +98,15 @@ const ValueCard = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "bg-linear-to-br from-white via-purple-50/30 to-indigo-50/30 rounded-lg p-6 shadow-md shadow-purple-200/20 hover:shadow-lg hover:shadow-purple-300/40 transition-shadow scroll-scale-in border border-purple-100/50",
+        "glass-panel p-6 shadow-md transition-shadow scroll-scale-in border-white/10 hover:border-blue-400/30 hover:bg-white/5",
         isVisible && "visible"
       )}
     >
-      <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-lg p-3 w-fit mb-4">
-        <Icon className="w-6 h-6 text-white" />
+      <div className="bg-blue-500/20 rounded-lg p-3 w-fit mb-4">
+        <Icon className="w-6 h-6 text-blue-300" />
       </div>
-      <h3 className="text-xl font-bold text-[#0F172A] mb-2">{title}</h3>
-      <p className="text-gray-600 leading-relaxed">{description}</p>
+      <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
+      <p className="text-blue-100/70 leading-relaxed">{description}</p>
     </div>
   );
 };

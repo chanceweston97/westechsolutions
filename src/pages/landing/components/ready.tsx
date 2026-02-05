@@ -16,7 +16,13 @@ function Ready() {
 
   return (
     <div className="relative py-20 px-10 overflow-hidden bg-[oklch(0.15_0.05_260)]">
-      <div className="absolute inset-0 bg-blue-600/10 blur-[100px] pointer-events-none"></div>
+      {/* Modern Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[120px] opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-[-20%] right-[10%] w-[50vw] h-[50vw] bg-indigo-600/20 rounded-full blur-[120px] opacity-30 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
       <div
         ref={elementRef as React.RefObject<HTMLDivElement>}
         className={cn(

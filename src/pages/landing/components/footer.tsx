@@ -1,6 +1,4 @@
-import { Link } from "react-router-dom";
-import { Mail, Github, Linkedin, Twitter } from "lucide-react";
-import Logo from "@/assets/Logo.png";
+import { Github, Linkedin, Twitter } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 

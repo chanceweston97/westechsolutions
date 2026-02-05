@@ -108,8 +108,15 @@ function ContactUs() {
   };
 
   return (
-    <div className="py-20 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-blue-50/30 to-white">
-      <div className="max-w-6xl mx-auto">
+    <div className="relative py-20 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] right-[10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] left-[10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div
             ref={leftRef as React.RefObject<HTMLDivElement>}
@@ -118,12 +125,12 @@ function ContactUs() {
               leftVisible && "visible"
             )}
           >
-            <div className="bg-linear-to-br from-white via-purple-50/20 to-indigo-50/20 rounded-lg shadow-md shadow-purple-200/20 p-6 border border-purple-100/50">
+            <div className="glass-panel p-6 border-white/10">
               <div className="space-y-6">
                 <ContactInfoItem
                   icon={Mail}
                   label="Email"
-                  value="hello@angelbytestudio.com"
+                  value="hello@nineworx.com"
                 />
                 <ContactInfoItem
                   icon={Phone}
@@ -138,16 +145,16 @@ function ContactUs() {
               </div>
             </div>
 
-            <div className="bg-linear-to-br from-white via-purple-50/20 to-indigo-50/20 rounded-lg shadow-md shadow-purple-200/20 p-6 border border-purple-100/50">
-              <h3 className="text-xl font-bold bg-linear-to-r from-[#6366F1] to-[#818CF8] bg-clip-text text-transparent mb-3">
+            <div className="glass-panel p-6 border-white/10">
+              <h3 className="text-xl font-bold text-white mb-3">
                 Join Our Slack Community
               </h3>
-              <p className="text-gray-600 mb-4 leading-relaxed">
+              <p className="text-blue-200/70 mb-4 leading-relaxed">
                 Connect with us directly on Slack for quick questions and
                 real-time collaboration.
               </p>
-              <Button className="w-full bg-[#0F172A] hover:bg-[#0F172A]/90 text-white rounded-lg py-6 flex items-center justify-center gap-2">
-                <Slack className="w-5 h-5" />
+              <Button className="w-full bg-[#0F172A] hover:bg-[#0F172A]/80 text-white rounded-lg py-6 flex items-center justify-center gap-2 border border-white/10 glass-button group">
+                <Slack className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
                 Join Slack
               </Button>
             </div>
@@ -160,8 +167,8 @@ function ContactUs() {
               rightVisible && "visible"
             )}
           >
-            <div className="bg-linear-to-br from-white via-purple-50/20 to-indigo-50/20 rounded-lg shadow-md shadow-purple-200/20 p-8 border border-purple-100/50">
-              <h2 className="text-3xl md:text-4xl font-bold bg-linear-to-r from-[#6366F1] via-[#A855F7] to-[#818CF8] bg-clip-text text-transparent mb-8">
+            <div className="glass-panel p-8 border-white/10">
+              <h2 className="text-3xl md:text-4xl font-bold text-white mb-8 text-glow animate-gradient-x">
                 Send Us a Message
               </h2>
 
@@ -169,9 +176,9 @@ function ContactUs() {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-sm font-semibold text-[#0F172A] mb-2"
+                    className="block text-sm font-semibold text-blue-200 mb-2"
                   >
-                    Name <span className="text-red-500">*</span>
+                    Name <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -181,23 +188,23 @@ function ContactUs() {
                     onChange={handleChange}
                     placeholder="John Doe"
                     className={cn(
-                      "w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all",
+                      "w-full px-4 py-3 rounded-lg border bg-white/5 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300",
                       errors.name
                         ? "border-red-500"
-                        : "border-gray-300 focus:border-purple-500"
+                        : "border-white/10 focus:border-blue-500"
                     )}
                   />
                   {errors.name && (
-                    <p className="mt-1 text-sm text-red-500">{errors.name}</p>
+                    <p className="mt-1 text-sm text-red-400">{errors.name}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-semibold text-[#0F172A] mb-2"
+                    className="block text-sm font-semibold text-blue-200 mb-2"
                   >
-                    Email <span className="text-red-500">*</span>
+                    Email <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="email"
@@ -207,23 +214,23 @@ function ContactUs() {
                     onChange={handleChange}
                     placeholder="john@example.com"
                     className={cn(
-                      "w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all",
+                      "w-full px-4 py-3 rounded-lg border bg-white/5 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300",
                       errors.email
                         ? "border-red-500"
-                        : "border-gray-300 focus:border-purple-500"
+                        : "border-white/10 focus:border-blue-500"
                     )}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-sm text-red-500">{errors.email}</p>
+                    <p className="mt-1 text-sm text-red-400">{errors.email}</p>
                   )}
                 </div>
 
                 <div>
                   <label
                     htmlFor="subject"
-                    className="block text-sm font-semibold text-[#0F172A] mb-2"
+                    className="block text-sm font-semibold text-blue-200 mb-2"
                   >
-                    Subject <span className="text-red-500">*</span>
+                    Subject <span className="text-red-400">*</span>
                   </label>
                   <input
                     type="text"
@@ -233,14 +240,14 @@ function ContactUs() {
                     onChange={handleChange}
                     placeholder="What's this about?"
                     className={cn(
-                      "w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all",
+                      "w-full px-4 py-3 rounded-lg border bg-white/5 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300",
                       errors.subject
                         ? "border-red-500"
-                        : "border-gray-300 focus:border-purple-500"
+                        : "border-white/10 focus:border-blue-500"
                     )}
                   />
                   {errors.subject && (
-                    <p className="mt-1 text-sm text-red-500">
+                    <p className="mt-1 text-sm text-red-400">
                       {errors.subject}
                     </p>
                   )}
@@ -249,9 +256,9 @@ function ContactUs() {
                 <div>
                   <label
                     htmlFor="message"
-                    className="block text-sm font-semibold text-[#0F172A] mb-2"
+                    className="block text-sm font-semibold text-blue-200 mb-2"
                   >
-                    Message <span className="text-red-500">*</span>
+                    Message <span className="text-red-400">*</span>
                   </label>
                   <textarea
                     id="message"
@@ -261,14 +268,14 @@ function ContactUs() {
                     placeholder="Tell us about your project..."
                     rows={6}
                     className={cn(
-                      "w-full px-4 py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all resize-none",
+                      "w-full px-4 py-3 rounded-lg border bg-white/5 text-white placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300 resize-none",
                       errors.message
                         ? "border-red-500"
-                        : "border-gray-300 focus:border-purple-500"
+                        : "border-white/10 focus:border-blue-500"
                     )}
                   />
                   {errors.message && (
-                    <p className="mt-1 text-sm text-red-500">
+                    <p className="mt-1 text-sm text-red-400">
                       {errors.message}
                     </p>
                   )}
@@ -277,7 +284,7 @@ function ContactUs() {
                 <Button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full bg-linear-to-r from-[#6366F1] to-[#818CF8] hover:opacity-90 text-white rounded-3xl py-6 text-lg font-semibold shadow-lg shadow-purple-500/30 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="w-full bg-blue-600 hover:bg-blue-500 text-white rounded-3xl py-6 text-lg font-semibold shadow-lg shadow-blue-500/30 disabled:opacity-50 disabled:cursor-not-allowed border-none primary-button hover:scale-105 transition-all duration-300"
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}
                 </Button>
@@ -301,12 +308,12 @@ const ContactInfoItem = ({
 }) => {
   return (
     <div className="flex items-start gap-4">
-      <div className="bg-linear-to-br from-[#6366F1] to-[#818CF8] rounded-lg p-3 shrink-0">
-        <Icon className="w-5 h-5 text-white" />
+      <div className="bg-blue-500/20 rounded-lg p-3 shrink-0">
+        <Icon className="w-5 h-5 text-blue-300" />
       </div>
       <div>
-        <p className="font-bold text-[#0F172A] mb-1">{label}</p>
-        <p className="text-gray-600 text-sm">{value}</p>
+        <p className="font-bold text-white mb-1">{label}</p>
+        <p className="text-blue-200/70 text-sm">{value}</p>
       </div>
     </div>
   );

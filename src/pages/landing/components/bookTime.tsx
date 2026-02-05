@@ -133,8 +133,15 @@ function BookTime({
   };
 
   return (
-    <div className="min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-linear-to-b from-blue-50/30 to-white">
-      <div className="max-w-6xl mx-auto">
+    <div className="relative min-h-screen py-12 px-4 sm:px-6 lg:px-8 bg-[oklch(0.15_0.05_260)] overflow-hidden">
+      {/* Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] left-[-10%] w-[50vw] h-[50vw] bg-purple-600/20 rounded-full blur-[120px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] right-[-10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-6xl mx-auto relative z-10">
         <div
           ref={progressRef as React.RefObject<HTMLDivElement>}
           className={cn(
@@ -144,33 +151,33 @@ function BookTime({
         >
           <div className="flex items-center">
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-linear-to-br from-[#6366F1] to-[#818CF8] flex items-center justify-center">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-600 flex items-center justify-center">
                 <Check className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
               </div>
-              <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-[#0F172A]">
+              <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-white">
                 Select Date
               </span>
             </div>
-            <div className="w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4 bg-linear-to-r from-[#6366F1] to-[#818CF8]" />
+            <div className="w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4 bg-blue-600" />
           </div>
 
           <div className="flex items-center">
             <div className="flex flex-col items-center">
-              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-linear-to-br from-[#6366F1] to-[#818CF8] flex items-center justify-center font-semibold text-white text-sm sm:text-base">
+              <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-blue-600 flex items-center justify-center font-semibold text-white text-sm sm:text-base">
                 2
               </div>
-              <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-[#0F172A]">
+              <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-white">
                 Select Time
               </span>
             </div>
-            <div className="w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4 bg-gray-300" />
+            <div className="w-12 sm:w-16 md:w-24 h-0.5 mx-2 sm:mx-3 md:mx-4 bg-white/20" />
           </div>
 
           <div className="flex flex-col items-center">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-gray-200 flex items-center justify-center font-semibold text-gray-500 text-sm sm:text-base">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-white/10 flex items-center justify-center font-semibold text-white/50 text-sm sm:text-base">
               3
             </div>
-            <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-gray-400">
+            <span className="mt-1 sm:mt-2 text-xs sm:text-sm font-medium text-white/50">
               Confirm
             </span>
           </div>
@@ -180,17 +187,17 @@ function BookTime({
           <div
             ref={leftCardRef as React.RefObject<HTMLDivElement>}
             className={cn(
-              "bg-purple-50 rounded-2xl shadow-lg p-6 sm:p-8 scroll-slide-left",
+              "glass-panel rounded-2xl p-6 sm:p-8 scroll-slide-left border-white/10",
               leftCardVisible && "visible"
             )}
           >
             <div className="flex items-center gap-2 sm:gap-3 mb-2">
-              <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-[#6366F1]" />
-              <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A]">
+              <Clock className="w-5 h-5 sm:w-6 sm:h-6 text-blue-400" />
+              <h2 className="text-xl sm:text-2xl font-bold text-white">
                 Select Time
               </h2>
             </div>
-            <p className="text-gray-600 text-xs sm:text-sm mb-4 sm:mb-6">
+            <p className="text-blue-200/70 text-xs sm:text-sm mb-4 sm:mb-6">
               {selectedDate?.dateString || "No date selected"}
             </p>
 
@@ -200,10 +207,10 @@ function BookTime({
                   key={time}
                   onClick={() => handleTimeSelect(time)}
                   className={cn(
-                    "py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all text-sm sm:text-base",
+                    "py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all duration-300 text-sm sm:text-base hover:scale-105",
                     selectedTime === time
-                      ? "bg-linear-to-r from-[#6366F1] to-[#818CF8] text-white shadow-md"
-                      : "bg-white hover:bg-purple-100 text-[#0F172A]"
+                      ? "bg-blue-600 text-white shadow-lg shadow-blue-500/30 ring-2 ring-blue-400/50"
+                      : "bg-white/5 hover:bg-white/10 text-blue-100 border border-white/5 hover:border-blue-500/30 hover:shadow-lg hover:shadow-blue-500/10"
                   )}
                 >
                   {time}
@@ -214,7 +221,7 @@ function BookTime({
             <div className="text-center">
               <button
                 onClick={onBackToDate}
-                className="text-[#6366F1] text-xs sm:text-sm hover:underline"
+                className="text-blue-400 text-xs sm:text-sm hover:underline hover:text-blue-300 transition-colors"
               >
                 ← Change Date
               </button>
@@ -224,11 +231,11 @@ function BookTime({
           <div
             ref={rightCardRef as React.RefObject<HTMLDivElement>}
             className={cn(
-              "bg-purple-50 rounded-2xl shadow-lg p-6 sm:p-8 scroll-slide-right",
+              "glass-panel rounded-2xl p-6 sm:p-8 scroll-slide-right border-white/10",
               rightCardVisible && "visible"
             )}
           >
-            <h2 className="text-xl sm:text-2xl font-bold text-[#0F172A] mb-4 sm:mb-6">
+            <h2 className="text-xl sm:text-2xl font-bold text-white mb-4 sm:mb-6">
               Your Details
             </h2>
 
@@ -236,9 +243,9 @@ function BookTime({
               <div>
                 <label
                   htmlFor="name"
-                  className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1 sm:mb-2"
+                  className="block text-xs sm:text-sm font-semibold text-white mb-1 sm:mb-2"
                 >
-                  Name <span className="text-red-500">*</span>
+                  Name <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="text"
@@ -248,14 +255,14 @@ function BookTime({
                   onChange={handleInputChange}
                   placeholder="John Doe"
                   className={cn(
-                    "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all text-sm sm:text-base",
+                    "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300 text-sm sm:text-base",
                     errors.name
                       ? "border-red-500"
-                      : "border-gray-300 focus:border-purple-500"
+                      : "border-white/10 focus:border-blue-500"
                   )}
                 />
                 {errors.name && (
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                  <p className="mt-1 text-xs sm:text-sm text-red-400">
                     {errors.name}
                   </p>
                 )}
@@ -264,9 +271,9 @@ function BookTime({
               <div>
                 <label
                   htmlFor="email"
-                  className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1 sm:mb-2"
+                  className="block text-xs sm:text-sm font-semibold text-white mb-1 sm:mb-2"
                 >
-                  Email <span className="text-red-500">*</span>
+                  Email <span className="text-red-400">*</span>
                 </label>
                 <input
                   type="email"
@@ -276,14 +283,14 @@ function BookTime({
                   onChange={handleInputChange}
                   placeholder="john@example.com"
                   className={cn(
-                    "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border focus:outline-none focus:ring-2 focus:ring-purple-500/50 transition-all text-sm sm:text-base",
+                    "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300 text-sm sm:text-base",
                     errors.email
                       ? "border-red-500"
-                      : "border-gray-300 focus:border-purple-500"
+                      : "border-white/10 focus:border-blue-500"
                   )}
                 />
                 {errors.email && (
-                  <p className="mt-1 text-xs sm:text-sm text-red-500">
+                  <p className="mt-1 text-xs sm:text-sm text-red-400">
                     {errors.email}
                   </p>
                 )}
@@ -292,7 +299,7 @@ function BookTime({
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-xs sm:text-sm font-semibold text-[#0F172A] mb-1 sm:mb-2"
+                  className="block text-xs sm:text-sm font-semibold text-white mb-1 sm:mb-2"
                 >
                   What would you like to discuss?
                 </label>
@@ -303,13 +310,13 @@ function BookTime({
                   onChange={handleInputChange}
                   placeholder="Tell us about your project..."
                   rows={4}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-500/50 focus:border-purple-500 transition-all resize-none text-sm sm:text-base"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 focus:bg-white/10 transition-all duration-300 resize-none text-sm sm:text-base"
                 />
               </div>
 
               <Button
                 type="submit"
-                className="w-full bg-linear-to-r from-[#6366F1] to-[#818CF8] hover:opacity-90 text-white rounded-3xl py-4 sm:py-5 md:py-6 text-sm sm:text-base md:text-lg font-semibold shadow-lg"
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white rounded-xl py-4 sm:py-5 md:py-6 text-sm sm:text-base md:text-lg font-semibold shadow-lg shadow-blue-500/20 border-none primary-button hover:scale-105 transition-all duration-300"
               >
                 Confirm Booking
               </Button>

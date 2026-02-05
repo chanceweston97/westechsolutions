@@ -1,7 +1,6 @@
 import { Button } from "@/components/ui/button";
-import { ArrowRight, Cloud, Shield, Code, Zap } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect, useRef } from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
 import React from "react";
@@ -31,106 +30,45 @@ function Hero() {
       delay: 300,
     });
 
-  const { elementRef: statsRef, isVisible: statsVisible } = useScrollAnimation({
-    threshold: 0.2,
-    delay: 400,
-  });
-
   const NavigateToBooking = () => {
     Navigate("/book-consultation");
   };
   return (
     <div className="relative flex flex-col items-center justify-center min-h-[90vh] py-12 md:py-20 px-4 sm:px-6 lg:px-10 text-center gap-6 md:gap-10 overflow-hidden bg-[oklch(0.15_0.05_260)] text-white">
-      <div className="absolute top-[10vh] right-[15vw] z-10 hidden lg:block animate-fade-in-up">
-        <div className="glass-panel p-4 w-64 h-30 animate-float will-change-transform rounded-lg">
-          <div className="flex gap-2 mb-3">
-            <div className="w-3 h-3 rounded-full bg-red-500"></div>
-            <div className="w-3 h-3 rounded-full bg-yellow-500"></div>
-            <div className="w-3 h-3 rounded-full bg-green-500"></div>
-          </div>
-          <pre className="text-xs text-green-400 font-mono mt-5 text-left">
-            <code className="text-sm text-purple-400">
-              {`const `}
-              <span className="text-blue-400">build</span>
-              {` = () => {`}
-              <span className="text-gray-400">
-                <br /> {"    "} return{" "}
-                <span className="text-green-400">'amazing'</span>;
-              </span>
-
-              {`
-};`}
-            </code>
-          </pre>
-        </div>
+      
+      {/* Modern Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[-20%] left-[-10%] w-[50vw] h-[50vw] bg-blue-600/20 rounded-full blur-[120px] opacity-30 animate-pulse"></div>
+        <div className="absolute bottom-[-20%] right-[-10%] w-[50vw] h-[50vw] bg-indigo-600/20 rounded-full blur-[120px] opacity-30 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
       </div>
 
-      <div className="absolute left-[5vw] top-[25vh] z-10 hidden lg:block animate-fade-in-up animation-delay-200">
-        <div className="glass-panel p-4 w-fit h-fit animate-float will-change-transform rounded-2xl">
-          <div className=" flex items-center gap-3 w-64 h-25">
-            <div className="bg-blue-600/80 rounded-xl p-3 shrink-0 shadow-lg shadow-blue-500/30">
-              <Code className="text-white w-6 h-6" />
-            </div>
-            <div className="flex flex-col gap-2 flex-1">
-              <div className="h-2 bg-white/20 rounded w-full"></div>
-              <div className="h-2 bg-white/20 rounded w-3/4"></div>
-              <div className="h-2 bg-white/20 rounded w-1/2"></div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2 flex-1">
-            <div className="h-2 bg-white/10 rounded w-full"></div>
-            <div className="h-2 bg-white/10 rounded w-3/4"></div>
-            <div className="h-2 bg-white/10 rounded w-1/2"></div>
-          </div>
-        </div>
-      </div>
-
-      <div className="absolute right-[10vw] top-[35vh] z-10 hidden lg:block animate-fade-in-up animation-delay-400">
-        <div className="glass-panel p-4 w-fit h-fit animate-float will-change-transform rounded-2xl">
-          <div className=" flex items-center gap-3 w-64 h-25">
-            <div className="bg-blue-600/80 rounded-xl p-3 shrink-0">
-              <Zap className="text-white w-6 h-6" />
-            </div>
-            <div className="flex flex-col gap-2 flex-1">
-              <div className="h-2 bg-white/20 rounded w-full"></div>
-              <div className="h-2 bg-white/20 rounded w-3/4"></div>
-              <div className="h-2 bg-white/20 rounded w-1/2"></div>
-            </div>
-          </div>
-
-          <div className="flex flex-col gap-2 flex-1">
-            <div className="h-2 bg-gray-100 rounded w-full"></div>
-            <div className="h-2 bg-gray-100 rounded w-3/4"></div>
-          </div>
-        </div>
-      </div>
       <p
         ref={badgeRef as React.RefObject<HTMLParagraphElement>}
         className={cn(
-          "bg-white/10 backdrop-blur-md border border-white/10 z-10 text-blue-300 font-semibold rounded-full p-2 px-4 sm:px-5 text-xs sm:text-sm md:text-base shadow-lg scroll-slide-up",
+          "bg-blue-900/30 backdrop-blur-md border border-blue-500/30 text-blue-200 font-semibold rounded-full p-2 px-6 text-sm md:text-base shadow-[0_0_20px_-5px_rgba(59,130,246,0.5)] scroll-slide-up tracking-wide uppercase",
           badgeVisible && "visible"
         )}
       >
-        PROFESSIONAL SOFTWARE SERVICES
+        Professional Software Services
       </p>
 
       <h1
         ref={headingRef as React.RefObject<HTMLHeadingElement>}
         className={cn(
-          "font-extrabold text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl z-10 text-white max-w-5xl px-4 scroll-slide-up",
+          "font-extrabold tracking-tight text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl z-10 text-white max-w-6xl px-4 scroll-slide-up leading-[1.1] drop-shadow-2xl text-glow",
           headingVisible && "visible"
         )}
       >
         Build professional software{" "}
-        <span className="text-blue-400 block sm:inline z-10">
+        <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-300 via-indigo-200 to-blue-300 block sm:inline z-10 animate-gradient-x bg-[length:200%_auto]">
           that grows with your business.
         </span>
       </h1>
       <p
         ref={descRef as React.RefObject<HTMLParagraphElement>}
         className={cn(
-          "text-gray-300 text-base sm:text-lg md:text-xl lg:text-2xl max-w-3xl px-4 z-10 scroll-slide-up",
+          "text-blue-100/80 text-lg sm:text-xl md:text-2xl max-w-3xl px-4 z-10 scroll-slide-up font-medium leading-relaxed",
           descVisible && "visible"
         )}
       >
@@ -141,122 +79,27 @@ function Hero() {
       <div
         ref={buttonsRef as React.RefObject<HTMLDivElement>}
         className={cn(
-          "flex flex-wrap gap-3 sm:gap-4 md:gap-6 lg:gap-8 z-10 justify-center items-center min-h-20 scroll-slide-up",
+          "flex flex-wrap gap-4 sm:gap-6 z-10 justify-center items-center mt-4 scroll-slide-up",
           buttonsVisible && "visible"
         )}
       >
         <Button
-          variant="ghost"
-          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px] lg:place-self-end"
-        >
-          <span className="bg-blue-600/20 rounded-full text-blue-300 p-2">
-            <Shield className="w-5 h-5" />
-          </span>
-          <span className="hidden sm:inline">Secure & Reliable</span>
-          <span className="sm:hidden">Secure</span>
-        </Button>
-        <Button
           variant="default"
-          className="primary-button rounded-full p-4 px-8 sm:p-5 sm:px-10 md:p-7 md:px-12 font-bold flex items-center gap-3 text-base sm:text-lg md:text-xl"
+          className="bg-blue-600 hover:bg-blue-500 text-white border-0 rounded-full p-6 px-10 text-lg font-bold shadow-[0_0_30px_-10px_rgba(37,99,235,0.6)] hover:shadow-[0_0_40px_-10px_rgba(37,99,235,0.8)] transition-all duration-300 transform hover:-translate-y-1"
           onClick={NavigateToBooking}
         >
           Book a free session
-          <ArrowRight className="w-5 h-5" />
+          <ArrowRight className="w-5 h-5 ml-2" />
         </Button>
         <Button
           variant="ghost"
-          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px]"
+          className="glass-button rounded-full p-6 px-10 text-lg font-bold text-blue-100 hover:text-white border border-white/10 hover:border-white/30 transition-all duration-300"
         >
-          Get Started
-          <ArrowRight className="w-5 h-5" />
-        </Button>
-        <Button
-          variant="ghost"
-          className="glass-button rounded-full p-4 py-6 sm:p-5 md:p-7 font-bold flex items-center gap-3 text-sm sm:text-base md:text-[18px] lg:place-self-end"
-        >
-          <span className="bg-blue-600/20 rounded-full text-blue-300 p-2">
-            <Cloud className="w-5 h-5" />
-          </span>
-          <span className="hidden sm:inline">Cloud Native</span>
-          <span className="sm:hidden">Cloud</span>
+          View Our Work
         </Button>
       </div>
-      <div
-        ref={statsRef as React.RefObject<HTMLDivElement>}
-        className={cn(
-          "flex flex-wrap justify-center gap-6 sm:gap-8 md:gap-10 lg:gap-14 z-10 scroll-slide-up",
-          statsVisible && "visible"
-        )}
-      >
-        <Qualities value={8} title="Years Experience" />
-        <Qualities value={150} title="Projects Completed" />
-        <Qualities value={80} title="Happy Clients" />
-        <Qualities value={15} title="Countries Served" />
-      </div>
-      <div className="h-[80vw] w-[80vw] z-0 bg-radial from-[#818df844] from-5% via-[#818df807]  to-transparent absolute "></div>
     </div>
   );
 }
 
 export default Hero;
-
-const Qualities = ({ value, title }: { value: number; title: string }) => {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  const elementRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (hasAnimated) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting && !hasAnimated) {
-            setHasAnimated(true);
-            animateCounter();
-          }
-        });
-      },
-      { threshold: 0.5 }
-    );
-
-    if (elementRef.current) {
-      observer.observe(elementRef.current);
-    }
-
-    return () => {
-      if (elementRef.current) {
-        observer.unobserve(elementRef.current);
-      }
-    };
-  }, [hasAnimated]);
-
-  const animateCounter = () => {
-    const duration = 2000;
-    const steps = 60;
-    const increment = value / steps;
-    const stepDuration = duration / steps;
-
-    let currentStep = 0;
-
-    const timer = setInterval(() => {
-      currentStep++;
-      const nextValue = Math.min(Math.ceil(increment * currentStep), value);
-      setCount(nextValue);
-
-      if (currentStep >= steps) {
-        clearInterval(timer);
-        setCount(value);
-      }
-    }, stepDuration);
-  };
-
-  return (
-    <div ref={elementRef} className="text-center">
-      <span className="text-blue-400 font-bold text-2xl sm:text-3xl md:text-4xl block">
-        {count}+
-      </span>
-      <p className="text-gray-300 text-xs sm:text-sm mt-1">{title}</p>
-    </div>
-  );
-};

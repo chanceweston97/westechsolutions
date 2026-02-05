@@ -1,6 +1,6 @@
 import ReusableHero from "./components/reusableHero";
 import Services from "./components/services";
-import ReadySection from "./components/ready-section";
+import Ready from "./components/ready";
 
 function Service() {
   return (
@@ -14,7 +14,7 @@ function Service() {
         }
       />
       <Services noTitle={true} />
-      <ReadySection />
+      <Ready />
     </div>
   );
 }

@@ -23,8 +23,15 @@ function AboutUs() {
   });
 
   return (
-    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-10 text-white">
-      <div className="max-w-7xl mx-auto">
+    <div className="bg-[oklch(0.15_0.05_260)] py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-10 text-white relative overflow-hidden">
+      {/* Modern Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[20%] right-[-10%] w-[45vw] h-[45vw] bg-blue-600/15 rounded-full blur-[100px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[20%] left-[-10%] w-[45vw] h-[45vw] bg-indigo-600/15 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-3000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-10 lg:gap-12 items-center">
           <div
             ref={leftRef as React.RefObject<HTMLDivElement>}
@@ -51,8 +58,8 @@ function AboutUs() {
             </div>
             <div className="mt-2 sm:mt-4">
               <Button
-                variant="outline"
-                className="bg-blue-600 hover:bg-blue-700 text-white rounded-3xl p-4 sm:p-5 md:p-6 flex items-center gap-2 text-sm sm:text-base md:text-[18px] border-none hover:text-white w-full sm:w-auto"
+                variant="default"
+                className="primary-button rounded-full p-4 px-8 sm:p-5 sm:px-10 md:p-6 flex items-center gap-2 text-sm sm:text-base md:text-[18px] w-full sm:w-auto"
                 onClick={NavigateToAboutPage}
               >
                 Learn More About Us

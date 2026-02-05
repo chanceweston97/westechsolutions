@@ -1,5 +1,5 @@
 import { Button } from "@/components/ui/button";
-import { Cloud, Code, Database, Shield, Smartphone, Zap } from "lucide-react";
+import { ArrowRight, Cloud, Code, Database, Shield, Smartphone, Zap } from "lucide-react";
 import React from "react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
@@ -10,19 +10,27 @@ function Services({ noTitle }: { noTitle?: boolean }) {
   });
 
   return (
-    <div className="max-w-7xl mx-auto py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-10 text-white">
-      <div
-        ref={titleRef as React.RefObject<HTMLDivElement>}
+    <div className="relative w-full overflow-hidden py-12 sm:py-16 md:py-20">
+      {/* Modern Background Effects */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-[10%] right-[-10%] w-[40vw] h-[40vw] bg-purple-600/20 rounded-full blur-[100px] opacity-20 animate-pulse"></div>
+        <div className="absolute bottom-[10%] left-[-10%] w-[40vw] h-[40vw] bg-blue-600/20 rounded-full blur-[100px] opacity-20 animate-pulse animation-delay-2000"></div>
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]"></div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 text-white relative z-10">
+        <div
+          ref={titleRef as React.RefObject<HTMLDivElement>}
         className={cn(
           `${noTitle && "hidden"}`,
           "scroll-slide-up",
           titleVisible && "visible"
         )}
       >
-        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-center mt-8 sm:mt-12 md:mt-20 text-white">
+        <h1 className="text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-center mt-8 sm:mt-12 md:mt-20 text-white text-glow animate-gradient-x">
           Services
         </h1>
-        <p className="text-center text-gray-300 mt-4 text-base sm:text-lg md:text-xl px-4">
+        <p className="text-center text-blue-100 mt-4 text-base sm:text-lg md:text-xl px-4 font-medium">
           Comprehensive software development services tailored to your needs
         </p>
       </div>
@@ -63,6 +71,7 @@ techniques and monitoring solutions."
         />
       </div>
     </div>
+  </div>
   );
 }
 
@@ -86,24 +95,24 @@ const ServicesList = ({
     <div
       ref={elementRef as React.RefObject<HTMLDivElement>}
       className={cn(
-        "glass-panel rounded-2xl p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 scroll-slide-up relative overflow-hidden",
+        "glass-panel p-6 sm:p-8 py-10 sm:py-14 flex flex-col space-y-4 scroll-slide-up relative overflow-hidden group hover:scale-105 transition-all duration-300 hover:shadow-[0_0_20px_-5px_rgba(59,130,246,0.3)]",
         isVisible && "visible"
       )}
     >
-      <span className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 text-blue-300 w-fit shadow-lg shadow-blue-500/10">
+      <span className="bg-blue-600/20 rounded-2xl p-3 sm:p-4 text-blue-300 w-fit shadow-lg shadow-blue-500/10 group-hover:scale-110 transition-transform duration-300 group-hover:bg-blue-600/30 group-hover:text-white">
         <div className="w-5 h-5 sm:w-6 sm:h-6">{icon}</div>
       </span>
-      <p className="text-base sm:text-lg font-semibold text-white">
+      <p className="text-base sm:text-lg font-bold text-white group-hover:text-blue-300 transition-colors">
         {title}
       </p>
-      <p className="text-sm sm:text-base text-gray-300 leading-relaxed">
+      <p className="text-sm sm:text-base text-blue-100 leading-relaxed font-medium">
         {desc}
       </p>
       <Button
         variant="ghost"
-        className="glass-button rounded-full w-fit text-sm sm:text-base mt-2 px-6"
+        className="text-blue-400 hover:text-white hover:bg-blue-600/20 p-0 h-auto font-semibold flex items-center gap-2 w-fit transition-all group/btn"
       >
-        Learn More
+        Learn More <ArrowRight className="w-4 h-4 transition-transform group-hover/btn:translate-x-1" />
       </Button>
     </div>
   );

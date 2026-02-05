@@ -1,8 +1,6 @@
-import { ExternalLink, Github } from "lucide-react";
+import { ExternalLink } from "lucide-react";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-
 function Projects() {
   const { elementRef, isVisible } = useScrollAnimation({
     threshold: 0.2,

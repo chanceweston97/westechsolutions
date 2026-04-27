@@ -1,8 +1,9 @@
 import { useState } from "react";
-import { Clock, Check } from "lucide-react";
+import { Clock, Check, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import { submitBooking } from "@/lib/submitBooking";
 
 interface FormData {
   name: string;
@@ -64,6 +65,8 @@ function BookTime({
     message: "",
   });
   const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   const { elementRef: progressRef, isVisible: progressVisible } =
     useScrollAnimation({
@@ -101,6 +104,7 @@ function BookTime({
         [name]: undefined,
       }));
     }
+    setSubmitError(null);
   };
 
   const validateForm = (): boolean => {
@@ -120,15 +124,36 @@ function BookTime({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (validateForm()) {
+    setSubmitError(null);
+    if (!selectedDate) {
+      setSubmitError("Please go back and select a date.");
+      return;
+    }
+    if (!validateForm()) return;
+
+    setIsSubmitting(true);
+    try {
+      await submitBooking({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        message: formData.message.trim(),
+        dateString: selectedDate.dateString,
+        time: selectedTime,
+      });
       onTimeAndFormSubmit(
         selectedTime,
-        formData.name,
-        formData.email,
-        formData.message
+        formData.name.trim(),
+        formData.email.trim(),
+        formData.message.trim()
       );
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error ? err.message : "Something went wrong."
+      );
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -204,7 +229,9 @@ function BookTime({
             <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4 sm:mb-6">
               {timeSlots.map((time) => (
                 <button
+                  type="button"
                   key={time}
+                  disabled={isSubmitting}
                   onClick={() => handleTimeSelect(time)}
                   className={cn(
                     "py-2 sm:py-3 px-3 sm:px-4 rounded-lg font-medium transition-all duration-300 text-sm sm:text-base hover:scale-105",
@@ -220,8 +247,10 @@ function BookTime({
 
             <div className="text-center">
               <button
+                type="button"
+                disabled={isSubmitting}
                 onClick={onBackToDate}
-                className="text-blue-400 text-xs sm:text-sm hover:underline hover:text-blue-300 transition-colors"
+                className="text-blue-400 text-xs sm:text-sm hover:underline hover:text-blue-300 transition-colors disabled:opacity-40 disabled:pointer-events-none"
               >
                 ← Change Date
               </button>
@@ -253,6 +282,7 @@ function BookTime({
                   name="name"
                   value={formData.name}
                   onChange={handleInputChange}
+                  disabled={isSubmitting}
                   placeholder="John Doe"
                   className={cn(
                     "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300 text-sm sm:text-base",
@@ -281,6 +311,7 @@ function BookTime({
                   name="email"
                   value={formData.email}
                   onChange={handleInputChange}
+                  disabled={isSubmitting}
                   placeholder="john@example.com"
                   className={cn(
                     "w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:bg-white/10 transition-all duration-300 text-sm sm:text-base",
@@ -308,17 +339,35 @@ function BookTime({
                   name="message"
                   value={formData.message}
                   onChange={handleInputChange}
+                  disabled={isSubmitting}
                   placeholder="Tell us about your project..."
                   rows={4}
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 focus:bg-white/10 transition-all duration-300 resize-none text-sm sm:text-base"
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg bg-white/5 border border-white/10 text-white placeholder:text-white/30 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500 focus:bg-white/10 transition-all duration-300 resize-none text-sm sm:text-base disabled:opacity-50"
                 />
               </div>
 
+              {submitError && (
+                <p
+                  className="text-sm text-red-400 bg-red-500/10 border border-red-500/30 rounded-lg px-3 py-2"
+                  role="alert"
+                >
+                  {submitError}
+                </p>
+              )}
+
               <Button
                 type="submit"
-                className="w-full bg-blue-600 hover:bg-blue-500 text-white rounded-xl py-4 sm:py-5 md:py-6 text-sm sm:text-base md:text-lg font-semibold shadow-lg shadow-blue-500/20 border-none primary-button hover:scale-105 transition-all duration-300"
+                disabled={isSubmitting}
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white rounded-xl py-4 sm:py-5 md:py-6 text-sm sm:text-base md:text-lg font-semibold shadow-lg shadow-blue-500/20 border-none primary-button hover:scale-105 transition-all duration-300 disabled:opacity-60 disabled:hover:scale-100"
               >
-                Confirm Booking
+                {isSubmitting ? (
+                  <span className="inline-flex items-center justify-center gap-2">
+                    <Loader2 className="h-5 w-5 animate-spin" aria-hidden />
+                    Sending…
+                  </span>
+                ) : (
+                  "Confirm Booking"
+                )}
               </Button>
             </form>
           </div>

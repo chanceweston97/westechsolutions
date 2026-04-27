@@ -1,4 +1,4 @@
-import { Check, Calendar, Video } from "lucide-react";
+import { Check, Calendar } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { BookingData } from "../book";
 import { useNavigate } from "react-router-dom";
@@ -7,20 +7,15 @@ import { cn } from "@/lib/utils";
 const nextSteps = [
   {
     icon: Check,
-    text: "Check your email for a Google Calendar invite with the meeting link",
-    boldText: "Google Calendar",
+    text: "We received your preferred date and time and the details you sent.",
   },
   {
     icon: Check,
-    text: "The event has been added to your Google Calendar automatically",
+    text: "Our team will email you to confirm the call or suggest another time if needed.",
   },
   {
-    icon: Video,
-    text: "We'll meet via Google Meet (link included in calendar invite)",
-  },
-  {
-    icon: Check,
-    text: "Join our Slack channel for quick questions before the meeting",
+    icon: Calendar,
+    text: "After we confirm, you can add the meeting to your calendar from our email.",
   },
 ];
 
@@ -118,11 +113,12 @@ function BookConfirmed({ bookingData }: BookConfirmedProps) {
           </div>
 
           <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold text-center text-white mb-3 sm:mb-4 px-4 text-glow animate-gradient-x">
-            Booking Confirmed!
+            Request received
           </h1>
 
           <p className="text-base sm:text-lg text-center text-gray-300 mb-6 sm:mb-8 px-4">
-            Your consultation is scheduled for {bookingDate} at {bookingTime}
+            You asked for {bookingDate} at {bookingTime}. We will confirm by
+            email.
           </p>
 
           <div className="bg-white/5 border border-white/10 rounded-xl p-4 sm:p-6 mb-6 sm:mb-8">
@@ -140,15 +136,7 @@ function BookConfirmed({ bookingData }: BookConfirmedProps) {
                   <li key={index} className="flex items-start gap-2 sm:gap-3">
                     <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-blue-400 shrink-0 mt-0.5" />
                     <span className="text-sm sm:text-base text-gray-300">
-                      {step.boldText ? (
-                        <>
-                          {step.text.split(step.boldText)[0]}
-                          <strong className="text-white">{step.boldText}</strong>
-                          {step.text.split(step.boldText)[1]}
-                        </>
-                      ) : (
-                        step.text
-                      )}
+                      {step.text}
                     </span>
                   </li>
                 );

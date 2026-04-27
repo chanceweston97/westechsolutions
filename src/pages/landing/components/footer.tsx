@@ -12,7 +12,7 @@ function Footer() {
     <footer
       ref={elementRef as React.RefObject<HTMLElement>}
       className={cn(
-        "glass-panel border-t border-white/10 scroll-slide-up mt-20 relative overflow-hidden",
+        "glass-panel-static border-t border-white/10 scroll-slide-up mt-20 relative overflow-hidden",
         isVisible && "visible"
       )}
     >
@@ -28,7 +28,7 @@ function Footer() {
               <span className="bg-blue-600/20 p-2 rounded-lg text-blue-300">
                  <div className="w-6 h-6 rounded-full border-2 border-blue-400"></div>
               </span>
-              Nineworx
+              Westech Solutions
             </h3>
             <p className="text-blue-100/80 text-sm">
               Building the future of software with precision and excellence.
@@ -56,8 +56,8 @@ function Footer() {
           <div>
             <h4 className="font-bold text-white mb-4">Contact</h4>
              <ul className="space-y-2 text-sm text-blue-100/70">
-              <li>contact@nineworx.com</li>
-              <li>+1 (555) 123-4567</li>
+              <li>contact@westechsolutions.com</li>
+              <li>+1 (940) 252-4949</li>
             </ul>
              <div className="flex gap-4 mt-4">
                 <a href="#" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:text-white hover:bg-blue-600/20 hover:scale-110 transition-all duration-300 border border-transparent hover:border-blue-500/30 shadow-lg hover:shadow-blue-500/20"><Twitter className="w-5 h-5" /></a>
@@ -68,7 +68,7 @@ function Footer() {
         </div>
         
         <div className="border-t border-white/10 mt-12 pt-8 text-center text-sm text-gray-500">
-          © {new Date().getFullYear()} Nineworx. All rights reserved.
+          © {new Date().getFullYear()} Westech Solutions. All rights reserved.
         </div>
       </div>
     </footer>

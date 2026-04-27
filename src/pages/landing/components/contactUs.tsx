@@ -130,12 +130,12 @@ function ContactUs() {
                 <ContactInfoItem
                   icon={Mail}
                   label="Email"
-                  value="hello@nineworx.com"
+                  value="support@westechsolutions.com"
                 />
                 <ContactInfoItem
                   icon={Phone}
                   label="Phone"
-                  value="+1 (555) 123-4567"
+                  value="+1 (940) 252-4949"
                 />
                 <ContactInfoItem
                   icon={MapPin}

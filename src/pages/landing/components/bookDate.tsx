@@ -20,12 +20,24 @@ interface BookDateProps {
   onDateSelect: (day: number, month: number, year: number) => void;
 }
 
+function startOfToday(): Date {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  return d;
+}
+
 function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
-  const [currentDate, setCurrentDate] = useState(
-    selectedDate
-      ? new Date(selectedDate.year, selectedDate.month, selectedDate.day)
-      : new Date(2025, 10, 1)
-  );
+  const now = new Date();
+  const [currentDate, setCurrentDate] = useState(() => {
+    if (selectedDate) {
+      return new Date(
+        selectedDate.year,
+        selectedDate.month,
+        selectedDate.day
+      );
+    }
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
 
   const { elementRef: progressRef, isVisible: progressVisible } =
     useScrollAnimation({
@@ -59,12 +71,27 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
     calendarDays.push(day);
   }
 
+  const todayStart = startOfToday();
+  const canGoToPreviousMonth =
+    year > todayStart.getFullYear() ||
+    (year === todayStart.getFullYear() && month > todayStart.getMonth());
+
   const handleDateClick = (day: number) => {
+    const picked = new Date(year, month, day);
+    if (picked < todayStart) return;
     onDateSelect(day, month, year);
   };
 
   const handlePreviousMonth = () => {
-    setCurrentDate(new Date(year, month - 1, 1));
+    const prev = new Date(year, month - 1, 1);
+    if (
+      prev.getFullYear() < todayStart.getFullYear() ||
+      (prev.getFullYear() === todayStart.getFullYear() &&
+        prev.getMonth() < todayStart.getMonth())
+    ) {
+      return;
+    }
+    setCurrentDate(prev);
   };
 
   const handleNextMonth = () => {
@@ -155,8 +182,16 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
             </div>
             <div className="flex items-center gap-2 sm:gap-4 w-full sm:w-auto justify-between sm:justify-start">
               <button
+                type="button"
                 onClick={handlePreviousMonth}
-                className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+                disabled={!canGoToPreviousMonth}
+                className={cn(
+                  "p-2 rounded-lg transition-colors",
+                  canGoToPreviousMonth
+                    ? "hover:bg-white/10 text-gray-400 hover:text-white"
+                    : "text-gray-600 cursor-not-allowed opacity-40"
+                )}
+                aria-label="Previous month"
               >
                 <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -164,8 +199,10 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                 {monthNames[month]} {year}
               </span>
               <button
+                type="button"
                 onClick={handleNextMonth}
                 className="p-2 hover:bg-white/10 rounded-lg transition-colors text-gray-400 hover:text-white"
+                aria-label="Next month"
               >
                 <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" />
               </button>
@@ -196,18 +233,22 @@ function BookDate({ selectedDate, onDateSelect }: BookDateProps) {
                   selectedDate?.day === day &&
                   selectedDate?.month === month &&
                   selectedDate?.year === year;
-                const isBold = day === 21 || day === 22;
+                const cellDate = new Date(year, month, day);
+                const isPast = cellDate < todayStart;
 
                 return (
                   <button
+                    type="button"
                     key={day}
+                    disabled={isPast}
                     onClick={() => handleDateClick(day)}
                     className={cn(
-                      "h-10 sm:h-12 rounded-lg transition-all font-medium text-sm sm:text-base hover:scale-105 duration-300",
-                      isSelected
-                        ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)] scale-105"
-                        : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/5 hover:shadow-[0_0_10px_rgba(59,130,246,0.2)]",
-                      isBold && !isSelected && "font-bold text-white"
+                      "h-10 sm:h-12 rounded-lg transition-all font-medium text-sm sm:text-base duration-300",
+                      isPast
+                        ? "cursor-not-allowed text-gray-600 bg-white/[0.02] border border-white/[0.03]"
+                        : isSelected
+                          ? "bg-blue-500 text-white shadow-[0_0_15px_rgba(59,130,246,0.5)] scale-105 hover:scale-105"
+                          : "bg-white/5 hover:bg-white/10 text-gray-300 border border-white/5 hover:shadow-[0_0_10px_rgba(59,130,246,0.2)] hover:scale-105"
                     )}
                   >
                     {day}

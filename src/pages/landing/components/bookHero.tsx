@@ -80,8 +80,8 @@ function BookHero() {
             className="flex gap-2 sm:gap-4 p-4 sm:p-5 md:p-6 text-sm sm:text-base glass-button hover:bg-white/10 text-white border-blue-500/30 group hover:scale-105 transition-all duration-300"
           >
             <Calendar className="w-4 h-4 sm:w-5 sm:h-5 group-hover:text-blue-400 transition-colors" color="white" />
-            <span className="hidden sm:inline">Powered by Google Calendar</span>
-            <span className="sm:hidden">Google Calendar</span>
+            <span className="hidden sm:inline">We confirm by email</span>
+            <span className="sm:hidden">Email confirm</span>
           </Button>
         </div>
       </div>

@@ -28,7 +28,7 @@ function Footer() {
               <span className="bg-blue-600/20 p-2 rounded-lg text-blue-300">
                  <div className="w-6 h-6 rounded-full border-2 border-blue-400"></div>
               </span>
-              Westech Solutions
+              Weston's Tech Solutions
             </h3>
             <p className="text-blue-100/80 text-sm">
               Building the future of software with precision and excellence.
@@ -56,7 +56,7 @@ function Footer() {
           <div>
             <h4 className="font-bold text-white mb-4">Contact</h4>
              <ul className="space-y-2 text-sm text-blue-100/70">
-              <li>contact@westechsolutions.com</li>
+              <li>contact@westonstechsolutions.com</li>
               <li>+1 (940) 252-4949</li>
             </ul>
              <div className="flex gap-4 mt-4">

@@ -40,8 +40,6 @@ function Nav() {
                 alt="Logo"
                 className={`${isMobileMenuOpen ? "" : "block"} h-36 w-auto`}
               />
-              {/* <h2 className="text-2xl font-bold">Westech</h2>
-              <h3 className="text-sm text-center">Solutions</h3> */}
             </Link>
           </div>
 
